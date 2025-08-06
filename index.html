@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluções Completas: Análise de Perfil, Desenvolvimento Web e Portfólios de Sucesso</title>
+    <meta name="description" content="Desbloqueie sua carreira tech com um portfólio profissional e orientação personalizada. Ajudo iniciantes e experientes a se destacarem no mercado de Análise e Ciência de Dados.">
+    <meta name="keywords" content="portfólio, carreira tech, análise de dados, ciência de dados, iniciante, mentor, html, css, javascript, desenvolvimento web, linkedin, github, currículo, vagas tech">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="Imagens/FAVICON_NOVO_APE.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#hero">
+                    <img src="Imagens/Logo_Empresa.png" alt="Logo da Empresa" class="company-logo">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#sobre-nos">Sobre a Empresa</a></li>
+                <li class="dropdown">
+                    <a href="#servicos" class="dropbtn">Serviços <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="servico-analise.html">Análise Expressa de Perfil</a>
+                        <a href="servico-basico.html">Currículo e LinkedIn Otimizados</a>
+                        <a href="servico-portfolio.html">Portfólio Web Personalizado</a>
+                        <a href="servico-dev-web.html">Desenvolvimento Web Customizado</a>
+                        <a href="#Desenvolvimento">Novo Serviço <span style="font-size: 0.85em; font-weight: bold; color: var(--primary-blue, #007bff);">(Em Breve!)</span></a>
+                        <!--<a href="servico-dados.html">Análise e Soluções de Dados</a>-->
+                        <a href="#servicos">Ver Todos os Serviços e Preços</a>
+                    </div>
+                </li>
+                <li><a href="#complementar-estudos-section">Ebooks Exclusivos</a></li> 
+                <li><a href="#processo">Como Funciona</a></li>
+                <li><a href="#exemplos">Nossos Projetos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contato" class="btn-cta">Contato</a></li>
+            </ul>
+            <div class="hamburger-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-section" data-aos="fade-in">
+        <div class="hero-content-group" data-aos="fade-left"> <div class="hero-text-content">
+                <h1>Sua Jornada na Tecnologia Começa Aqui:<br>Crescimento Profissional<br>e Soluções Digitais.</h1>
+                <p class="subtitle">
+                    Da <strong>consultoria de carreira personalizada</strong> ao <strong>desenvolvimento de sites e projetos sob medida</strong>, a APE impulsiona seu potencial e o do seu negócio no dinâmico mundo digital.
+                </p>
+            </div>
+            
+            <div class="hero-buttons-container">
+                <a href="#servicos" class="btn btn-primary">Conheça Nossos Serviços</a>
+                <a href="#contato" class="btn btn-secondary">Quero um Orçamento</a>
+            </div>
+        </div>
+        
+        <div class="hero-mascot-mobile" data-aos="fade-down" data-aos-delay="300">
+            <img src="Imagens/Tango_deitado.png" alt="Mascote APE da empresa, observando o conteúdo">
+        </div>
+
+        <div class="hero-mascot-desktop" data-aos="fade-up" data-aos-delay="500">
+            <img src="Imagens/Mascote_Notebook.png" alt="Mascote APE da empresa, apontando para o conteúdo">
+        </div>
+    </section>
+
+    <main>
+
+        <section id="sobre-nos" class="sobre-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Sua Jornada Tech Impulsionada.</h2>
+                
+                <div class="sobre-content">
+                    <img src="Imagens_Mascote/Tango_Empresa (2).png" alt="Mascote Tango da APE no computador, simbolizando inovação e tecnologia" class="mascote-sobre-float-left" data-aos="fade-right">
+                    
+                    <div class="sobre-text" data-aos="fade-left">
+                        <p>Você já se sentiu perdido no vasto universo da tecnologia, sem saber por onde começar ou como realmente se destacar? A APE (<strong>Applied Programming & Engineering</strong>) nasceu precisamente dessa experiência. Como <a href="https://www.linkedin.com/in/guilhrodrigues/" target="_blank" class="founder-link">Guilherme Rodrigues Almeida Rosa</a>, Fundador da APE, percebi a lacuna entre o estudo e a prática, e o desejo de ter um currículo e portfólio que abrisse portas.</p>
+                        
+                        <p>Nossa missão é clara: <strong>descomplicar a sua evolução na carreira tech.</strong> O que começou como um projeto pessoal de aprimoramento, rapidamente se tornou a solução para muitos. Com a visão complementar de <a href="https://www.linkedin.com/in/jo%C3%A3o-vitor-marques-0094b62b6/" target="_blank" class="founder-link">João Vitor Marques</a>, Co-fundador, transformamos essa iniciativa em uma empresa dedicada a <strong>capacitar você</strong>.</p>
+                        
+                        <p>Oferecemos <strong>consultoria de carreira personalizada, criação de portfólios websites que geram impactos</strong>. Para guiar seus primeiros passos ou realinhar sua trajetória, nossos <strong>e-books exclusivos</strong> são o conhecimento prático que faltava, entregando guias diretos e análises de mercado, feitos de coração para você.</p>
+                        
+                        <p class="final-thought">Na APE, você encontra o suporte e a expertise para transformar sua paixão por tecnologia em resultados concretos. <strong>Sua evolução é o nosso propósito.</strong></p>
+                    </div>
+                    <div class="clear-float"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="porque-o-tango" class="section-padding">
+            <div class="container">
+                <h2 data-aos="fade-down">Por que um orangotango?</h2>
+                
+                <div class="tango-content"> <img src="Imagens_Mascote/Tango_Apresentacao.png" 
+                        alt="Ilustração do mascote Tango, o orangotango da APE" 
+                        class="mascote-tango-float-right" 
+                        data-aos="fade-left" data-aos-delay="300">
+                    
+                    <div class="tango-text-content" data-aos="fade-right" data-aos-delay="200">
+                        <p>Na APE, a escolha do nosso mascote não é apenas estética, ela representa nossa <strong>essência</strong>.</p>
+                        <p>O orangotango é um dos primatas mais inteligentes do planeta. Ele é estrategista, aprende <strong>rápido</strong>, resolve problemas de forma <strong>criativa</strong> e, acima de tudo, <strong>adapta-se ao ambiente com maestria</strong>. E é exatamente assim que trabalhamos na APE: com <strong>inteligência prática</strong>, <strong>solução sob medida</strong> e <strong>adaptação real</strong> às necessidades de cada cliente.</p>
+                        <p>Assim como um orangotango constrói um novo ninho todos os dias com precisão e agilidade, nós construímos <strong>soluções digitais sólidas, limpas e eficientes</strong>, respeitando o tempo, os recursos e os objetivos de cada projeto.</p>
+                        <p>Enquanto muitos enxergam a tecnologia como algo distante e automático, a gente acredita que ela deve ser <strong>natural, intuitiva e feita com propósito</strong>. O orangotango nos lembra que é possível ser <strong>sofisticado sem ser complicado</strong> e que inteligência de verdade está em <strong>entender, adaptar e executar com simplicidade e profundidade</strong>.</p>
+                        <p>Na selva da tecnologia, a APE pensa como um orangotango: observando, planejando e agindo com <strong>inteligência e propósito</strong>.</p>
+                    </div>
+                    
+                    <div class="clear-float"></div> </div>
+            </div>
+        </section>
+
+
+        <section id="teoria-conquista" class="section-padding" data-aos="fade-up">
+            <div class="container">
+                <h2>Da Teoria à Conquista.</h2>
+                <p>No universo da tecnologia, saber é importante, mas <strong>saber fazer e demonstrar</strong> é o que realmente atrai oportunidades. Muitos profissionais acumulam conhecimento, mas se veem paralisados na hora de transformar isso em resultados visíveis e oportunidades reais no mercado.</p>
+                <p>É aqui que a APE entra. Não estamos apenas falando de diplomas ou certificados; estamos falando de <strong>ação, de projetos que respiram e de um portfólio que fala por você.</strong> Nossa abordagem é focada na prática e na estratégia, te guiando para superar a barreira da teoria e <strong>conquistar as vagas e os desafios</strong> que você sempre buscou.</p>
+                <p class="call-to-action-phrase">Transforme seu potencial em resultados tangíveis. <strong>Prepare-se para o mercado.</strong></p>
+            </div>
+        </section>
+
+        <section id="importancia-portfolio" class="section-padding bg-light" data-aos="fade-up">
+            <div class="container">
+                <h2>Por que um Portfólio de Destaque é o Seu Maior Ativo?</h2>
+                <p>Em um mercado de tecnologia cada vez mais competitivo, seu currículo é apenas o ponto de partida. O que realmente chama a atenção de recrutadores e empresas é a prova do seu conhecimento na prática. Um portfólio bem elaborado:</p>
+                <div class="features-grid">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                        <span class="icon-habilidades"></span> <h3>Demonstra Suas Habilidades</h3>
+                        <p>Vai além das palavras, mostrando seus projetos, sua lógica e sua capacidade de executar.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                        <span class="icon-multidao"></span> <h3>Destaca Você da Multidão</h3>
+                        <p>Enquanto muitos iniciantes não têm portfólio ou apresentam modelos genéricos, o seu será único e profissional.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                        <span class="icon-portas"></span> <h3>Abre Portas</h3>
+                        <p>É uma ferramenta poderosa para conseguir entrevistas, estágios e sua primeira oportunidade.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
+                        <span class="icon-marca"></span> <h3>Construção de Marca Pessoal</h3>
+                        <p>Ajuda a consolidar sua imagem como um profissional proativo e dedicado.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                        <span class="icon-conexao"></span> <h3>Conexões Relevantes</h3>
+                        <p>Um portfólio de qualidade é um convite a discussões técnicas e parcerias.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="600">
+                        <span class="icon-visibilidade"></span> <h3>Otimização e Visibilidade</h3>
+                        <p>Com as técnicas certas, seu portfólio pode ser encontrado mais facilmente por recrutadores.</p>
+                    </div>
+                </div>
+                <p>Com um portfólio que reflete seu potencial, você não apenas sonha com a vaga ideal – você a conquista.</p>
+            </div>
+        </section>
+
+
+        <section id="servicos" class="section-padding" data-aos="fade-up">
+            <div class="container">
+                <h2 data-aos="fade-down">Meus Serviços: O Caminho para Sua Carreira Tech</h2>
+                <p class="section-description" data-aos="fade-up" data-aos-delay="200">Ofereço pacotes pensados para cada etapa da sua jornada, desde a orientação inicial até a construção de um portfólio que impressiona.</p>
+                <div class="pacotes-grid">
+
+                    <div class="pacote-card analise" id="servico-analise" data-aos="fade-up" data-aos-delay="300">
+                        <h3>Análise Expressa de Perfil: Feedback Direto</h3>
+                        <p class="price">R$ 17,40</p>
+                        <ul>
+                            <li>Receba uma <strong>análise detalhada</strong> do seu <strong>portfólio (se tiver), LinkedIn, GitHub e currículo</strong>.</li>
+                            <li>Ofereço <strong>feedback direto</strong> com minha opinião e <strong>dicas pontuais</strong> para otimização.</li>
+                            <li>Sugestões para <strong>aumentar o engajamento e a visibilidade do seu perfil</strong>.</li>
+                            <li><strong>Atenção:</strong> Como um bônus exclusivo, você pode optar por ter a análise do seu perfil em um <strong>vídeo personalizado</strong> para ser postado nas redes sociais da APE, ajudando a divulgar sua marca pessoal!</li>
+                        </ul>
+                        <a href="servico-analise.html" class="btn btn-card">Quero Feedback</a>
+                    </div>
+
+                    <div class="pacote-card basic" id="servico-basico" data-aos="fade-up" data-aos-delay="400">
+                        <h3>Pacote Básico: Prepare-se para o Mercado</h3>
+                        <p class="price">R$ 58,90</p>
+                        <ul>
+                            <li>Foco na <strong>Criação e Revisão do seu Currículo</strong>, garantindo que seja <strong>otimizado para ATS (Robôs Recrutadores)</strong>, aumentando suas chances de seleção.</li>
+                            <li>Receba <strong>orientação e dicas de conteúdo especializadas</strong> para a <strong>otimização completa do seu perfil no LinkedIn</strong>, maximizando sua visibilidade profissional.</li>
+                            <li>Obtenha <strong>ajuda prática na criação e estruturação de um perfil profissional robusto no GitHub</strong>, essencial para exibir seus projetos e habilidades técnicas.</li>
+                            <li>Desconto de <strong>70%</strong> para adquirir nossos e-books oficiais</li>
+                        </ul>
+                        <a href="servico-basico.html" class="btn btn-card">Quero me Preparar</a>
+                    </div>
+
+                    <div class="pacote-card completo featured" id="servico-completo" data-aos="fade-up" data-aos-delay="500">
+                        <h3>Pacote Completo: Sua Carreira Decolando com Portfólio Exclusivo</h3>
+                        <p class="price">
+                            <span class="original-price-strike">A partir de R$389,90</span>
+                            <span class="new-price">Por R$ 258,90</span>
+                        </p>
+                        <p class="offer-highlight">Oferta exclusiva para os 10 primeiros clientes!</p>
+                        <ul>
+                            <li><strong>Todos os benefícios e otimizações do Pacote Básico.</strong></li>
+                            <li><strong>Criação de Portfólio 100% Personalizado</strong> (HTML, CSS, JavaScript).</li>
+                            <li><strong>Design e layout exclusivos</strong>, totalmente baseados nas suas preferências e área.</li>
+                            <li><strong>Suporte completo na coleta de conteúdo</strong> (textos, imagens, projetos) para o seu portfólio.</li>
+                            <li><strong>Revisões contínuas</strong> durante o processo de criação, garantindo sua total satisfação.</li>
+                            <li><strong>Acompanhamento estratégico na divulgação</strong> do seu trabalho e perfil profissional.</li>
+                        </ul>
+                        <a href="servico-portfolio.html" class="btn btn-card">Quero Decolar</a>
+                    </div>
+
+                    <div class="pacote-card web-dev" id="servico-devweb" data-aos="fade-up" data-aos-delay="600">
+                        <h3>Desenvolvimento Web Personalizado: Seu Projeto no Ar</h3>
+                        <p class="price">Valor sob Consulta</p>
+                        <ul>
+                            <li><strong>Criação de páginas web, sites ou projetos personalizados</strong> para sua necessidade.</li>
+                            <li>Ideal para <strong>landing pages, sites de pequenas empresas, portfólios não-tech ou projetos pessoais</strong>.</li>
+                            <li><strong>Utilizo HTML, CSS e JavaScript para desenvolver soluções sob medida.</strong></li>
+                            <li><strong>Exemplo:</strong> Meu próprio site, totalmente desenvolvido de forma autônoma.</li>
+                        </ul>
+                        <a href="servico-dev-web.html" class="btn btn-card">Quero um Site</a>
+                    </div>
+
+                    <div class="pacote-card web-dev" id="servico-dados" data-aos="fade-up" data-aos-delay="700">
+                        <h3>Análise e Soluções de Dados para Empresas</h3>
+                        <p class="price">Valor sob Consulta</p>
+                        <ul>
+                            <li><strong>Extração e Análise de Dados:</strong> Identificação de padrões, tendências e anomalias em seus bancos de dados existentes.</li>
+                            <li><strong>Geração de Relatórios e Dashboards:</strong> Criação de visualizações claras e interativas para tomada de decisão estratégica.</li>
+                            <li><strong>Otimização de Processos:</strong> Ajuda na identificação de gargalos operacionais e oportunidades de melhoria baseadas em dados.</li>
+                            <li><strong>Retenção de Clientes (Churn Analysis):</strong> Análise preditiva para identificar e mitigar perdas de clientes.</li>
+                            <li><strong>Consultoria para Desafios Específicos:</strong> Soluções personalizadas para problemas complexos utilizando abordagens de <strong>Ciência de Dados</strong>.</li>
+                        </ul>
+                        <a href="servico-dados.html" class="btn btn-card">Quero uma Solução</a>
+
+                        <div class="card-under-development-overlay">
+                            <p class="overlay-text">Em Desenvolvimento</p>
+                            <p class="overlay-subtext">Em breve, novidades!</p>
+                            <img src="Imagens_Mascote/Tango_Construcao.png" 
+                                alt="Mascote Tango construindo" 
+                                class="overlay-mascot-icon">
+                        </div>
+                    </div>
+
+                </div>
+                <p class="note" data-aos="fade-up" data-aos-delay="800">Valores para o Pacote Completo e Desenvolvimento Web podem variar conforme a complexidade e personalização desejada do projeto.</p>
+            </div>
+        </section>
+
+
+        <section id="complementar-estudos-section" class="section-padding" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-down">Quer Complementar Seus Estudos?</h2>
+                
+                <div class="ebook-cta-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="ebook-banner-top">
+                        <img src="Imagens/capa2ebook.jpg" alt="Capa dos dois Ebooks: Descomplicando a Carreira Tech e Guia Essencial de Carreiras Tech" class="banner-image">
+                    </div>
+                    <div class="ebook-cta-content">
+                        <div class="offer-box">
+                            <h3>Pacote de Ebooks: Sua Jornada Tech Completa</h3>
+                            <p class="price">
+                                <span class="original-price-strike">A partir de R$ 77,90</span>
+                                <span class="new-price">Por R$ 47,90</span>
+                            </p>
+                            <p class="offer-highlight">Oferta exclusiva para os <span id="remaining-offers">50</span> primeiros!</p>
+                        </div>
+
+                        <p>Nosso Pacote Exclusivo de Ebooks é o <strong>guia definitivo</strong> para você parar de se sentir perdido e <strong>conquistar seu espaço no mercado tech</strong>.</p>
+
+                        <p>Com o ebook <strong>"Descomplicando a Carreira Tech"</strong>, você vai descobrir a <strong>forma mais efetiva de aprendizado e se destacar</strong>. Chega de tentar estudar tudo de uma vez! Este livro te ensina a estudar e <strong>identificar o que realmente te move</strong>, a construir seus <strong>fundamentos inegociáveis</strong> e a <strong>dominar o aprendizado autônomo</strong>. Prepare-se para criar seu próprio caminho,  e adotar <strong>práticas profissionais</strong> desde o primeiro dia (como Git e documentação!), além de cultivar a <strong>mentalidade e resiliência</strong> que te levarão ao sucesso. Sua jornada tech começa agora!</p>
+
+                        <p>E com o <strong>"Guia Essencial de Carreiras Tech"</strong>, você terá em mãos o <strong>mapa detalhado das oportunidades mais quentes</strong> e valorizadas do mercado. Mergulhe no dia a dia de Desenvolvedores Front-End, Back-End, Fullstack, Engenheiros e Cientistas de Dados, Engenheiros de Machine Learning/IA e Especialistas em Cibersegurança. Descubra as <strong>ferramentas e linguagens essenciais</strong>.</p>
+
+                        <p>Este pacote não é apenas um conjunto de livros; é a <strong>solução completa e prática para iniciantes e para quem busca uma transição de carreira impactante</strong>. Ele entrega o conhecimento necessário, as ferramentas testadas e as estratégias comprovadas para você se posicionar com <strong>total confiança e clareza</strong>, garantindo que seus <strong>objetivos profissionais mais ambiciosos na área tech</strong> se tornem realidade.</p>
+                        
+                        <div class="ebook-highlight-grid">
+                            <div class="ebook-highlight-item">
+                                <span class="highlight-icon">📖</span>
+                                <h4><strong>Descomplicando a Carreira Tech</strong></h4>
+                                <p>Seu guia definitivo para <strong>encontrar seu rumo e se destacar</strong> na área. Aprenda a aprender e trilhe seu caminho com confiança.</p>
+                            </div>
+                            <div class="ebook-highlight-item">
+                                <span class="highlight-icon">🗺️</span>
+                                <h4><strong>Guia Essencial de Carreiras Tech</strong></h4>
+                                <p>O manual completo para <strong>desvendar caminhos e dar os primeiros passos</strong> com segurança no universo tech. Oportunidades e estratégias em suas mãos.</p>
+                            </div>
+                            <div class="ebook-highlight-item full-width">
+                                <span class="highlight-icon">⚡</span>
+                                <h4>Benefício Extra</h4>
+                                <p>Conteúdo <strong>prático, direto e fundamental</strong>, feito para impulsionar seu desenvolvimento. Tudo o que você precisa para avançar de verdade.</p>
+                            </div>
+                        </div>
+
+                        <div class="button-wrapper">
+                            <a href="https://pay.kiwify.com.br/C1gJfgt" target="_blank" class="btn btn-primary" id="buy-ebook-button">Quero o Pacote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="processo" class="section-padding" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-down">Nosso Processo: Simples, Transparente e Feito Para Você.</h2>
+                <p class="section-description" data-aos="fade-up" data-aos-delay="200">Entenda cada etapa da nossa colaboração. Do primeiro contato à entrega final, garantimos clareza e um caminho descomplicado para o seu sucesso.</p>
+
+                <div class="process-steps">
+                    
+                    <div class="step-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="step-number">1</div>
+                        <h3>Conversa Inicial & Definição</h3>
+                        <p>Começamos com uma <strong>conversa descontraída</strong> para entender suas necessidades, objetivos e qual serviço se encaixa perfeitamente. Juntos, definimos o escopo e o orçamento, alinhando expectativas desde o início.</p>
+                    </div>
+                    
+                    <div class="step-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="step-number">2</div>
+                        <h3>Briefing Detalhado & Materiais</h3>
+                        <p>Após a definição, coletamos todas as informações cruciais e os materiais necessários (como seus projetos, informações profissionais, etc.). Seu <strong>input é fundamental</strong> para criarmos algo realmente seu!</p>
+                    </div>
+                    
+                    <div class="step-item" data-aos="fade-up" data-aos-delay="500">
+                        <div class="step-number">3</div>
+                        <h3>Desenvolvimento & Sua Aprovação</h3>
+                        <p>Agora, a magia acontece! Colocamos a mão na massa. Você <strong>acompanha o progresso</strong>, participa ativamente com feedbacks e revisões para garantir que cada detalhe reflita suas expectativas.</p>
+                    </div>
+                    
+                    <div class="step-item" data-aos="fade-up" data-aos-delay="600">
+                        <div class="step-number">4</div>
+                        <h3>Revisão Final & Entrega</h3>
+                        <p>Com sua <strong>aprovação completa</strong> e o pagamento final (para pacotes específicos), entregamos todos os materiais prontos para uso, junto com as orientações necessárias para você seguir em frente.</p>
+                    </div>
+                    
+                    <div class="step-item" data-aos="fade-up" data-aos-delay="700">
+                        <div class="step-number">5</div>
+                        <h3>Orientação Pós-Entrega & Suporte</h3>
+                        <p>Não te deixamos na mão! Oferecemos <strong>orientações estratégicas</strong> para você apresentar seu novo currículo, LinkedIn ou portfólio web. Além disso, você conta com nosso suporte para qualquer dúvida ou pequeno ajuste.</p>
+                    </div>
+                    
+                </div>
+                
+                <p class="note" data-aos="fade-up" data-aos-delay="800">✨ Para sua total segurança, todos os nossos serviços mais abrangentes são acompanhados por um <a href="#" id="open-terms-modal2" ><strong>Termo de Consentimento</strong></a>, garantindo transparência e segurança mútua em cada etapa.</p>
+            </div>
+        </section>
+
+        <section id="exemplos" class="section-padding bg-light" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-down">Nossos Projetos: Do Conceito à Realidade Digital.</h2>
+                <p class="section-description" data-aos="fade-up" data-aos-delay="200">Veja a materialização das ideias dos nossos clientes e a excelência que aplicamos em cada solução. Projetos que não apenas impressionam, mas geram resultados.</p>
+
+                <div class="main-portfolio-showcase">
+                    <h3 data-aos="fade-right" data-aos-delay="300">Conheça o Portfólio do Fundador: Nosso Padrão de Qualidade</h3>
+                    <p data-aos="fade-right" data-aos-delay="400">Este é o nosso próprio site, construído com dedicação em HTML, CSS e JavaScript. Uma prova do profissionalismo e da atenção aos detalhes que você pode esperar para o seu projeto, adaptável a qualquer dispositivo.</p>
+                    
+                    <div class="video-container" data-aos="zoom-in" data-aos-delay="500">
+                        <video controls loop muted playsinline poster="Videos/Foto_Portfolio.jpeg">
+                            <source src="Videos/Video_Portfolio.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeos HTML5. <a href="https://guilhermerodriguestech.netlify.app/" target="_blank">Veja meu portfólio diretamente.</a>
+                        </video>
+                    </div>
+                    <a href="https://guilhermerodriguestech.netlify.app/" target="_blank" class="btn btn-portfolio-original" data-aos="fade-up" data-aos-delay="600">Explore o Portfólio Completo do Fundador</a>
+                </div>
+
+                <div class="project-separator" data-aos="fade-up" data-aos-delay="700">
+                    <hr>
+                    <h3 data-aos="fade-up" data-aos-delay="800">Mais Projetos Feitos Sob Medida: Inspire-se!</h3>
+                </div>
+
+                <div class="recent-projects-grid">
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="900">
+                        <img src="Imagens/Portfolio_Joao_Inicio.png" alt="Thumbnail do Portfólio do João" class="project-thumbnail">
+                        <div class="project-info">
+                            <h4>Portfólio Profissional: João Marques</h4>
+                            <p class="project-description">Portfólio pessoal e profissional do Co-Fundador da APE, João Vitor Marques. Desenvolvido para apresentar sua trajetória como estudante de programação, com foco em Análise e Ciência de Dados, este site destaca projetos, habilidades e evolução contínua rumo à pós-graduação em Inteligência Artificial.</p>
+                            <div class="project-tags">
+                                <span>#PortfólioProfissional</span>
+                                <span>#CiênciaDeDados</span>
+                                <span>#EvoluçãoPessoal</span>
+                            </div>
+                            <a href="https://jmarquesportfolio.netlify.app/" target="_blank" class="btn btn-view-project">Ver Projeto</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="1000">
+                        <img src="Imagens/SITE_DOCELUNE_inicio.png" alt="Thumbnail do Site DoceLune" class="project-thumbnail">
+                        <div class="project-info">
+                            <h4>DoceLune - Catálogo e Pedidos Online</h4>
+                            <p class="project-description">
+                                Criação de um site de confeitaria com foco em <strong>experiência do usuário e conversão</strong>, permitindo que a DoceLune apresente seu cardápio de forma visualmente atraente e receba pedidos diretamente pelo WhatsApp. A plataforma facilita a gestão de encomendas e fortalece a identidade da marca.
+                            </p>
+                            <div class="project-tags">
+                                <span>#E-commerce</span>
+                                <span>#Confeitaria</span>
+                                <span>#UX/UI</span>
+                                <span>#Responsivo</span>
+                            </div>
+                            <a href="https://docelune.netlify.app/" target="_blank" class="btn btn-view-project">Ver Projeto</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="1000">
+                        <img src="Imagens/Foto_Projeto_Pai_Joao.png" alt="Thumbnail do Site da Empresa XYZ" class="project-thumbnail">
+                        <div class="project-info">
+                            <h4>Shocks - Gerador de Totalização de Produtos</h4>
+                            <p class="project-description">Desenvolvimento de uma aplicação web prática e funcional para a empresa Shocks - Elétrica / Iluminação, permitindo a totalização automatizada de materiais elétricos por ambiente, facilitando orçamentos detalhados e personalizados para clientes.</p>
+                            <div class="project-tags">
+                                <span>#WebApp</span>
+                                <span>#OrçamentoElétrico</span>
+                                <span>#UXFuncional</span>
+                                <span>#AutomaçãoDePedidos</span>
+                            </div>
+                            <a href="https://shocksprodutos.netlify.app/" target="_blank" class="btn btn-view-project">Ver Projeto</a>
+                        </div>
+                    </div>
+                </div>
+                <p><br><strong>Aviso:</strong> Esta seção pode conter projetos em desenvolvimento ou em manutenção. Agradecemos a compreensão.</p>
+            </div>
+        </section>
+
+
+        <section id="feedbacks" class="section-padding bg-dark-grey" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title text-white" data-aos="fade-down">O Que Nossos Clientes Dizem: Histórias de Sucesso!</h2>
+                <p class="section-description text-white" data-aos="fade-up" data-aos-delay="200">A satisfação dos nossos clientes é a nossa maior recompensa. Veja como a APE tem impulsionado resultados e transformado experiências.</p>
+
+                <div class="feedback-grid">
+                    <div class="feedback-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="client-logo">
+                            <img src="Imagens/Logo_Empresa_Shocks-removebg-preview.png" alt="Logo da Shocks - Elétrica / Iluminação"> 
+                        </div>
+                        <div class="feedback-content">
+                            <h4>Shocks - Elétrica / Iluminação</h4>
+                            <p class="feedback-text">"O gerador de totalização de produtos que a APE desenvolveu foi realmente um diferencial para a gente. Notamos um <strong>aumento de cerca de 35% na proatividade</strong> da equipe de orçamentos, o que trouxe uma <strong>fluidez bem visível</strong> pra nossa produção. O projeto não só entregou o que precisávamos, como superou as expectativas, <strong>simplificando bastante o dia a dia da empresa</strong>."</p>
+                            <p class="client-name">Equipe Shocks</p>
+                        </div>
+                    </div>
+
+                    <div class="feedback-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="client-logo">
+                            <img src="Imagens/LOGO-removebg-preview.png" alt="Logo da DoceLune">
+                        </div>
+                        <div class="feedback-content">
+                            <h4>DoceLune - Confeitaria</h4>
+                            <p class="feedback-text">"Muito obrigada pelo trabalho incrível! Queremos agradecer a toda equipe da APE pelo site maravilhoso que criaram para a gente. O atendimento foi ótimo do começo ao fim, sempre atenciosos, rápidos nas respostas e super dispostos a entender nossas ideias. O resultado ficou lindo, com a nossa cara, e super funcional. E ajudou muito na <strong>organização de pedidos</strong>."</p>
+                            <p class="client-name">Bia, fundadora da DoceLune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="faq" class="section-padding bg-light" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-down">Suas Dúvidas, Nossas Respostas: Tudo o que Você Precisa Saber.</h2>
+                <p class="section-description" data-aos="fade-up" data-aos-delay="200">Aqui você encontra as respostas para as perguntas mais comuns sobre nossos serviços. Se sua dúvida persistir, não hesite em nos contatar!</p>
+
+                <div class="faq-items" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-item">
+                        <h3>Qual é o prazo de entrega para os projetos? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>O prazo de entrega varia conforme a complexidade do serviço. Para os projetos de <strong>Portfólio Web Personalizado</strong> e <strong>Desenvolvimento Web Customizado</strong>, o prazo de entrega final é de aproximadamente <strong>3 semanas</strong>. Durante esse período, ofereço entregas parciais e revisões. A <strong>primeira semana</strong> é dedicada à organização do conteúdo do cliente e ao início do desenvolvimento. Já as semanas seguintes são focadas na criação e finalização do projeto.</p>
+                            <p>Para o <strong>Pacote Básico de Otimização de Perfil</strong> (currículo, LinkedIn e GitHub), o prazo é de até <strong>2 semanas</strong>, com tempo para revisões. Já o serviço de <strong>Análise Expressa de Perfil</strong> tem um prazo de entrega de até <strong>1 semana</strong> após a confirmação do pagamento e o envio dos seus materiais.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>É necessário ter projetos prontos para desenvolver um portfólio web? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>Não é um pré-requisito! Embora ter projetos (mesmo que pequenos ou acadêmicos) seja um diferencial, nossa equipe pode estruturar seu portfólio para destacar suas habilidades, conhecimentos e aprendizados. Oferecemos as melhores orientações para que você possa adicionar futuros projetos e evoluir sua vitrine profissional.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Como funciona a política de pagamento e reembolso dos serviços? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>Para o <strong>Portfólio Web Personalizado</strong> e <strong>Desenvolvimento Web Customizado</strong>, solicitamos um adiantamento de <strong>50%</strong> do valor total para iniciarmos o projeto. O saldo restante (50%) é pago somente após a sua aprovação final e a entrega completa do serviço.</p>
+                            <p>Nossa prioridade é sua satisfação. Caso o projeto final (portfólio ou site) não atenda às suas expectativas após as revisões acordadas, <strong>faremos o reembolso de 30% do valor inicial (dos 50% adiantados)</strong>. Os 20% restantes cobrem os custos operacionais e o tempo de consultoria dedicado. Essa política garante total transparência e segurança em sua decisão.</p>
+                            <p>Para os pacotes <strong>Análise Expressa, Básico e Intermediário</strong>, o pagamento é realizado integralmente antes do início da consultoria. Todos os termos e condições são detalhados em um <strong>Termo de Consentimento</strong>, assegurando clareza em todas as etapas do processo.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Quais informações e materiais preciso fornecer para a criação do meu portfólio? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>Para desenvolver um portfólio que realmente te represente, precisaremos de informações detalhadas sobre sua trajetória profissional, habilidades técnicas e comportamentais, tecnologias que você domina, experiências relevantes, links para projetos (se houver), certificados, e quaisquer ideias ou referências de design que você aprecie. A coleta desses dados é feita de forma estruturada para otimizar o processo.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Como é definido o investimento para os serviços de Portfólio Web Personalizado e Desenvolvimento Web Customizado? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>Os valores "a partir de" para o Portfólio Web Personalizado e o Desenvolvimento Web Customizado são sempre adaptados à <strong>complexidade, funcionalidades específicas, número de páginas e ao nível de personalização</strong> do seu projeto. Após uma reunião inicial de alinhamento para compreendermos suas necessidades e expectativas, apresentaremos um <strong>orçamento detalhado e transparente</strong>, sem surpresas. Nosso compromisso é com a clareza e a entrega de valor.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>Vocês criam outros tipos de sites além de portfólios? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>Sim! Nossa expertise em <strong>HTML, CSS e JavaScript</strong> nos permite desenvolver uma vasta gama de projetos web, incluindo: <strong>landing pages</strong> para campanhas específicas, <strong>sites institucionais</strong> completos para empresas, <strong>blogs personalizados</strong>, <strong>sites para pequenas lojas ou serviços</strong> e outras soluções web customizadas. Para cada tipo de projeto, o orçamento e o prazo são definidos individualmente, com base na complexidade e nos requisitos específicos. Convidamos você a entrar em contato para discutirmos sua ideia e transformá-la em uma presença digital impactante!</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Qual é o diferencial da nossa empresa no mercado tech? <i class="fas fa-plus"></i></h3>
+                        <div class="faq-content">
+                            <p>Nosso principal diferencial reside na nossa <strong>compreensão aprofundada da jornada de transição de carreira na área de tecnologia</strong>, especialmente para profissionais de dados. Tendo vivenciado essa transição, sabemos exatamente como otimizar seu perfil e portfólio para as expectativas do mercado, utilizando a programação como uma poderosa ferramenta para destacar suas habilidades. Não oferecemos apenas um serviço, mas uma <strong>parceria estratégica</strong> para impulsionar sua carreira e documentar sua evolução contínua com profissionalismo e impacto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="section-padding bg-primary-dark" style="background-color: var(--dark-grey);" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title text-white" data-aos="fade-down">Pronto para Transformar Sua Carreira Tech?</h2>
+                <p class="section-description text-white" data-aos="fade-up" data-aos-delay="200">Entre em contato conosco hoje mesmo para impulsionar seu futuro profissional. Escolha a forma de contato que melhor se encaixa para você ou preencha o formulário abaixo.</p>
+
+                <div class="contact-founders" data-aos="fade-up" data-aos-delay="300">
+                    <div class="founder-card">
+                        <h3>Guilherme Rodrigues<br>(Fundador)</h3>
+                        <p>Estudante de <strong>Data Science e Análise de Dados</strong>, focado em transformar dados em insights e soluções web.</p>
+                        <div class="founder-social">
+                            <a href="https://guilhermerodriguestech.netlify.app/" target="_blank" aria-label="Portfólio Guilherme">
+                                <i class="fas fa-briefcase social-icon"></i> Portfólio
+                            </a>
+                            <a href="https://www.linkedin.com/in/guilhrodrigues/" target="_blank" aria-label="LinkedIn Guilherme">
+                                <i class="fab fa-linkedin social-icon"></i> LinkedIn
+                            </a>
+                            <a href="https://wa.me/5511972441926" target="_blank" aria-label="WhatsApp Guilherme">
+                                <i class="fab fa-whatsapp social-icon"></i> WhatsApp
+                            </a>
+                            <a href="https://www.instagram.com/guiznxrr" target="_blank" aria-label="Instagram Guilherme">
+                                <i class="fab fa-instagram social-icon"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                    <div class="founder-card">
+                        <h3>João Vitor Marques<br>(Co-fundador)</h3>
+                        <p>Futuro <strong>especialista em IA</strong>, aprofundando-se em <strong>Data Science e Análise de Dados</strong> para estratégias digitais.</p>
+                        <div class="founder-social">
+                            <a href="https://joaomarqu3s.github.io/Dev/" target="_blank" aria-label="Portfólio João Vitor">
+                                <i class="fas fa-briefcase social-icon"></i> Portfólio
+                            </a>
+                            <a href="https://www.linkedin.com/in/jo%C3%A3o-vitor-marques-0094b62b6/" target="_blank" aria-label="LinkedIn João Vitor">
+                                <i class="fab fa-linkedin social-icon"></i> LinkedIn
+                            </a>
+                            <a href="https://wa.me/5511953005673" target="_blank" aria-label="WhatsApp João Vitor">
+                                <i class="fab fa-whatsapp social-icon"></i> WhatsApp
+                            </a>
+                            <a href="https://www.instagram.com/jvtmarques/" target="_blank" aria-label="Instagram João Vitor">
+                                <i class="fab fa-instagram social-icon"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="contact-divider" data-aos="fade-up" data-aos-delay="400">
+                <p class="divider-text" data-aos="fade-up" data-aos-delay="450">Ou, se preferir, envie-nos uma mensagem:</p>
+
+                <form id="contact-form" class="contact-form" action="https://formspree.io/f/mnnzzwwy" method="POST" data-aos="fade-up" data-aos-delay="500"> 
+                    <div class="form-group">
+                        <label for="nome">Seu Nome:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu E-mail:</label>
+                        <input type="email" id="email" name="_replyto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">WhatsApp (opcional):</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="interesse">Seu Interesse:</label>
+                        <select id="interesse" name="interesse" required>
+                            <option value="">Selecione um serviço</option>
+                            <option value="analise-perfil">Análise Expressa de Perfil</option>
+                            <option value="basico">Pacote Básico: Prepare-se para o Mercado</option>
+                            <option value="completo">Pacote Completo: Portfólio Personalizado</option>
+                            <option value="outro-projeto">Outro Projeto/Site Web</option>
+                            <option value="duvida">Dúvida Geral</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Sua Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="terms" name="termos" required> 
+                        <label data-aos="fade-up" data-aos-delay="800" for="terms">Li e aceito os <a href="#" id="open-terms-modal">Termos de Consentimento e Condições de Serviço</a>.</label>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-layout">
+            <div class="footer-col footer-logo-col">
+                <a href="#hero" class="footer-logo-link" aria-label="Voltar ao topo e ver logo da APE">
+                    <img src="Imagens/Logo_Empresa.png" alt="Logo da APE - Applied Programming & Engineering" class="footer-logo">
+                </a>
+                <p class="brand-slogan">Sua evolução, nosso impulso.</p>
+                <p class="copyright-text">&copy; <span id="current-year"></span> APE. Todos os direitos reservados.</p>
+            </div>
+            
+            <div class="footer-col footer-authors-col">
+                <h4>Construído por Nós!</h4>
+                <div class="authors-info">
+                    <p>Este site foi desenvolvido com dedicação e paixão por:</p>
+                    <p><strong>Guilherme Rodrigues (Fundador) & João Vitor (Co-fundador)</strong></p>
+                    <p>Com um design minimalista, responsivo e focado na melhor experiência para você.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <div id="terms-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Termos de Consentimento e Condições de Serviço</h2>
+            <p>Ao utilizar nossos serviços, você concorda com os termos essenciais abaixo, que visam garantir clareza e segurança em nossa parceria:</p>
+
+            <h3>1. Pagamento</h3>
+            <p>
+                Para os serviços de <strong>Pacote Completo</strong> e <strong>Desenvolvimento Web Personalizado</strong>, solicitamos um adiantamento de <strong>50%</strong> do valor total para iniciar o projeto. Os <strong>50% restantes</strong> são pagos somente após sua aprovação final e a entrega completa do serviço.
+                <br>Para os pacotes <strong>Análise Expressa e Básico</strong>, o pagamento é feito integralmente antes do início da consultoria.
+            </p>
+
+            <h3>2. Política de Reembolso (Pacote Completo e Desenvolvimento Web)</h3>
+            <p>
+                Nosso objetivo é sua total satisfação. Caso o projeto final (portfólio ou site) não atenda às suas expectativas após as revisões acordadas, <strong>devolveremos 30% do valor inicial (dos 50% adiantados)</strong>. Os 20% restantes cobrem os custos do trabalho desenvolvido até aquele ponto e o tempo de consultoria/contato. Esta política garante transparência e segurança para sua decisão.
+            </p>
+
+            <h3>3. Escopo do Serviço</h3>
+            <p>
+                Oferecemos criação e desenvolvimento de portfólios digitais e sites personalizados. A qualidade e veracidade do conteúdo e projetos fornecidos por você são de sua responsabilidade. Uma taxa adicional de 25% pode ser aplicada para projetos altamente personalizados ou com recursos premium, e será detalhada no orçamento.
+            </p>
+
+            <h3>4. Prazos e Revisões</h3>
+            <p>
+                Os prazos de entrega serão acordados previamente. Atrasos no fornecimento de conteúdo ou feedback podem impactar o cronograma. Cada pacote inclui um número limitado de revisões; alterações adicionais podem gerar custos extras.
+            </p>
+
+            <h3>5. Suporte Pós-Entrega</h3>
+            <p>
+                Oferecemos suporte básico por um período definido após a entrega para correções de bugs ou problemas técnicos decorrentes de nossa implementação. Não cobrimos manutenções futuras, atualizações de conteúdo ou novas funcionalidades.
+            </p>
+
+            <h3>6. Propriedade e Confidencialidade</h3>
+            <p>
+                Você é responsável pelos direitos de uso do conteúdo que nos fornece. A propriedade intelectual do design e código que desenvolvemos é sua após o pagamento integral. Garantimos a confidencialidade de todas as suas informações e materiais.
+            </p>
+
+            <p class="final-consent-note">Ao continuar, você confirma que leu, compreendeu e aceitou estes Termos de Consentimento e Condições de Serviço.</p>
+        </div>
+    </div>
+
+    <div class="social-links-fab-container">
+        <button class="main-fab animated-fab" aria-label="Mostrar/Esconder links sociais">
+            <img src="Imagens/Icons/Icon_Compartilhar.png" alt="Links Icon">
+        </button>
+        <div class="social-links-menu">
+            <a href="https://www.instagram.com/buildwithape?utm_source=ig_web_button_share_sheet&igsh=Mzc4bmExaTBhM3U2" target="_blank" aria-label="Instagram da Empresa" class="social-link insta">
+                <img src="Imagens/Icons/Logo_Insta_2.png" alt="Compartilhar">
+            </a>
+            <a href="https://www.tiktok.com/@ape_technology?_t=ZM-8yZl9ZQGyqm&_r=1" target="_blank" aria-label="TikTok da Empresa" class="social-link tiktok">
+                <img src="Imagens/Icons/Tiktok3-removebg-preview.png" alt="Compartilhar">
+            </a>
+            <a href="#" aria-label="Compartilhar este portfólio" class="social-link share">
+                <img src="Imagens/Icons/Icon_Link.png" alt="Compartilhar">
+            </a>
+        </div>
+    </div>
+
+
+
+    <div id="tango-mascot-container">
+        <div id="tango-message" class="message-bubble">
+            <p id="tango-text">Boas-vindas à APE! 👋<br>Preparado para impulsionar sua carreira?</p>
+        </div>
+        <img id="tango-image" src="Imagens_Mascote/Boas_Vindas_Tango-removebg-preview.png" alt="Mascote Tango">
+    </div>
+    
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

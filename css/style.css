@@ -1,0 +1,4325 @@
+/* ------------------------------------- */
+/* 0. Reset Básico e Variáveis CSS       */
+/* ------------------------------------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores (ajuste conforme sua preferência, estas são apenas sugestões) */
+    --primary-blue: #007bff;        /* Azul principal */
+    --secondary-blue: #0056b3;      /* Azul mais escuro para hover/destaque */
+    --accent-color: #28a745;        /* Cor de destaque (verde) */
+    --dark-grey: #343a40;           /* Cinza escuro para textos e fundos */
+    --light-grey: #f8f9fa;          /* Cinza claro para fundos de seção */
+    --white: #ffffff;               /* Branco */
+    --highlight-text-color: #00CC99;
+    --text-color: #495057;          /* Cor padrão para textos */
+    --border-color: #dee2e6;        /* Cor para bordas sutis */
+
+    /* Tipografia */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    /* Espaçamento */
+    --section-padding: 80px;
+    --container-width: 1100px;
+}
+
+html {
+    scroll-behavior: smooth; /* Rolagem suave ao clicar nos links internos */
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-blue);
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+h1 { font-size: 3.5em; } /* Tamanho padrão para Hero Section (desktop) */
+h2 { font-size: 2.5em; } /* Para títulos de seção */
+h3 { font-size: 1.8em; } /* Para títulos de subseção/cards */
+
+
+/* --- Estilo Personalizado para a Barra de Rolagem (Webkit Browsers) --- */
+
+/* Esconde a barra de rolagem padrão no Firefox */
+body {
+    scrollbar-width: thin; /* 'auto' ou 'thin' */
+    scrollbar-color: var(--primary-blue) var(--light-gray);
+}
+
+/* Para navegadores baseados em WebKit (Chrome, Safari, Edge) */
+
+/* Scrollbar completa */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px; 
+}
+
+/* Fundo da barra de rolagem (onde o thumb se move) */
+::-webkit-scrollbar-track {
+    background: var(--light-gray); 
+    border-radius: 10px;
+}
+
+/* A alça de rolagem (o que você arrasta) */
+::-webkit-scrollbar-thumb {
+    background: var(--primary-blue); 
+    border-radius: 10px;
+    border: 2px solid var(--light-gray); 
+}
+
+/* Alça de rolagem ao passar o mouse */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* Para o canto onde as duas barras se encontram (apenas se houver ambas) */
+::-webkit-scrollbar-corner {
+    background: var(--light-gray);
+}
+
+/* ------------------------------------- */
+/* 1. Utilitários Globais                */
+/* ------------------------------------- */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px; /* Padding nas laterais para telas menores */
+}
+
+.section-padding {
+    padding: var(--section-padding) 0;
+}
+
+.bg-light {
+    background-color: var(--light-grey);
+}
+
+.bg-primary-dark {
+    background-color: var(--dark-grey); /* Cor mais escura para o rodapé/contato */
+    color: var(--white); /* Texto branco em fundo escuro */
+}
+
+.bg-primary-dark h2, .bg-primary-dark p, .bg-primary-dark label {
+    color: var(--white);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white); /* Cor de texto branco para ser visível no fundo azul da Hero */
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--primary-blue);
+    transform: translateY(-2px);
+}
+
+.btn-card { /* Estilo para botões dentro dos cards de pacote */
+    display: block; /* Para ocupar toda a largura do card */
+    margin-top: 20px;
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 10px 15px;
+    font-size: 0.9em;
+}
+
+.btn-card:hover {
+    background-color: #218838; /* Verde um pouco mais escuro */
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.section-description {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 1.1em;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mt-4 { /* Margin top para elementos específicos */
+    margin-top: 40px;
+}
+
+/* ------------------------------------- */
+/* 2. Header e Navbar                    */
+/* ------------------------------------- */
+header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky; /* Fixa o header no topo ao rolar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Garante que o header fique acima de outros elementos */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.navbar .logo a {
+    /* Remove estilos de texto do logo, já que agora é uma imagem */
+    font-family: unset; /* Ou remova esta linha se quiser manter */
+    font-size: unset;    /* Ou remova esta linha se quiser manter */
+    font-weight: unset;  /* Ou remova esta linha se quiser manter */
+    color: unset;        /* Ou remova esta linha se quiser manter */
+    text-decoration: none;
+}
+
+/* Estilo para a Logo da Empresa */
+.navbar .logo .company-logo {
+    max-height: 40px; /* Ajuste conforme a altura desejada para sua logo */
+    width: auto; /* Mantém a proporção */
+    vertical-align: middle; /* Alinha a imagem verticalmente */
+}
+
+.nav-links {
+    display: flex; /* Visível em desktop */
+    gap: 30px;
+    list-style: none; /* Remove bullet points */
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove padding padrão */
+}
+
+.nav-links li a {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--dark-grey);
+    padding: 5px 0;
+    position: relative;
+    text-decoration: none; /* Remove sublinhado dos links */
+    transition: color 0.3s ease; /* Transição de cor suave */
+}
+
+.nav-links li a:hover {
+    color: var(--primary-blue);
+}
+
+.nav-links li a::after { /* Linha de destaque no hover */
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-blue);
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.nav-links li .btn-cta { /* Estilo específico para o botão Contato na nav */
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 5px;
+    border: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease; /* Transição de cor suave para o botão */
+}
+
+.nav-links li .btn-cta:hover {
+    background-color: #218838; /* Verde mais escuro */
+    color: var(--white); /* Para garantir que o texto não mude de cor no hover */
+}
+
+.nav-links li .btn-cta::after {
+    content: none; /* Remove a linha de destaque no hover para o botão CTA */
+}
+
+/* Navbar - Dropdown de Serviços */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown .dropbtn {
+    /* Estilos para o link "Serviços" que abre o dropdown */
+    padding-right: 20px; /* Espaço para o ícone */
+}
+
+.dropdown .dropbtn i {
+    margin-left: 5px; /* Espaçamento entre o texto "Serviços" e o ícone */
+    transition: transform 0.3s ease;
+}
+
+/* Rotação do ícone quando o dropdown está aberto (via JS) */
+.dropdown:hover .dropbtn i,
+.dropdown.active .dropbtn i { /* Adicionado para JS controlar 'active' */
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    background-color: var(--white);
+    min-width: 220px; /* Largura mínima do dropdown */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1; /* Garante que fique acima de outros elementos */
+    border-radius: 5px;
+    top: 100%; /* Posiciona abaixo do item pai */
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px); /* Começa ligeiramente abaixo e sobe */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    padding: 12px;
+}
+
+.dropdown-content a {
+    color: var(--dark-grey);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    white-space: nowrap; /* Impede quebras de linha em nomes longos */
+    font-weight: 400; /* Links de dropdown geralmente são mais leves */
+}
+
+.dropdown-content a:hover {
+    background-color: var(--light-grey);
+    color: var(--primary-blue);
+    border-radius: 5px; /* Arredonda as bordas dos itens do dropdown no hover */
+}
+
+/* Mostra o dropdown no hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Hamburger Menu (Hidden by default on desktop) */
+.hamburger-menu {
+    display: none; /* ESCONDIDO POR PADRÃO NO DESKTOP */
+    flex-direction: column;
+    justify-content: space-between; /* Espaçamento entre as barras */
+    height: 20px; /* Altura total do ícone */
+    width: 25px;
+    cursor: pointer;
+    z-index: 1001; /* Acima dos links de navegação para ser clicável */
+}
+
+.hamburger-menu .bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--dark-grey);
+    transition: 0.4s;
+    border-radius: 2px; /* Pequeno arredondamento nas barras */
+}
+
+/* Media Queries para Responsividade (Hamburger Menu e Dropdown) */
+@media (max-width: 768px) { /* Exemplo de breakpoint, ajuste se necessário */
+    .nav-links {
+        display: none; /* Esconde a navegação normal */
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--white);
+        position: absolute;
+        top: 60px; /* Ajuste conforme a altura do seu header */
+        left: 0;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        padding: 20px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .nav-links.active {
+        display: flex; /* Mostra a navegação quando o hamburger é clicado */
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .hamburger-menu {
+        display: flex; /* Mostra o hamburger menu */
+    }
+
+    /* Ajustes para o dropdown em mobile */
+    .dropdown .dropbtn {
+        width: 100%; /* Ocupa a largura total no menu mobile */
+        display: block;
+    }
+
+    .dropdown-content {
+        position: static; /* Remove o posicionamento absoluto no mobile */
+        box-shadow: none;
+        width: 100%;
+        min-width: unset;
+        background-color: var(--light-grey); /* Fundo sutil para os itens do dropdown em mobile */
+        border-radius: 0;
+        padding-left: 20px; /* Indentação para os sub-itens */
+        opacity: 1; /* Sempre visível quando o menu principal está ativo (controlado por JS) */
+        visibility: visible;
+        transform: translateY(0);
+        display: none; /* Controlado por JS para abrir/fechar individualmente */
+    }
+
+    .dropdown.active .dropdown-content {
+        display: block; /* Mostra o dropdown-content quando o pai .dropdown está ativo */
+    }
+
+    .dropdown-content a {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border-color); /* Separador entre itens */
+    }
+
+    .dropdown-content a:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ------------------------------------- */
+/* 3. Hero Section                       */
+/* ------------------------------------- */
+.hero-section {
+    display: flex;
+    flex-direction: column; /* Padrão mobile: elementos empilhados */
+    align-items: center;    /* Centraliza os flex items horizontalmente em mobile */
+    justify-content: center;
+    text-align: center;     /* Centraliza o texto e elementos inline dentro de seus containers em mobile */
+    padding: var(--section-padding) 20px;
+    min-height: 80vh;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: var(--white);
+    position: relative;     /* ESSENCIAL para posicionar o mascote desktop absolutamente */
+    overflow: hidden;       /* Para garantir que o mascote não cause scroll indesejado */
+}
+
+/* NOVO: Grupo que contém o texto e os botões */
+.hero-content-group {
+    display: flex; /* Este grupo é um flex container */
+    flex-direction: column; /* Itens (texto e botões) dentro dele ficam empilhados */
+    align-items: center; /* Centraliza texto e botões dentro deste grupo em mobile */
+    z-index: 2; /* Acima do mascote */
+    order: 1; /* Ordem para mobile: 1º (texto e botões juntos) */
+    max-width: 800px; /* Limita a largura do grupo em mobile/tablet */
+    width: 100%;
+    margin-bottom: 20px; /* Espaço entre o grupo de conteúdo e o mascote mobile */
+}
+
+/* Conteúdo de Texto (Titulo e Subtitulo) */
+.hero-text-content {
+    width: 100%; /* Ocupa a largura total do seu pai (hero-content-group) */
+    text-align: center; /* CENTRALIZA O TEXTO DENTRO DESTE BLOCO, EM MOBILE E DESKTOP */
+}
+
+.hero-section h1 {
+    color: var(--white);
+    margin-bottom: 8px; /* Espaço entre h1 e subtítulo */
+    font-size: 2.8em; /* Ajustado para caber melhor em mobile */
+    line-height: 1.2;
+}
+
+.hero-section .subtitle {
+    font-size: 1.2em; /* Ajustado para caber melhor em mobile */
+    opacity: 0.9;
+    line-height: 1.4;
+    margin-bottom: 20px; /* Espaço entre o subtítulo e os botões */
+}
+
+/* Container para os Botões */
+.hero-buttons-container {
+    display: flex;
+    flex-direction: column; /* Botões empilhados em mobile */
+    gap: 10px; /* Gap entre os botões em mobile */
+    width: 100%;
+    max-width: 500px; /* Limita a largura dos botões em mobile */
+    align-items: center; /* Centraliza os botões em mobile */
+    z-index: 2; /* ACIMA do mascote */
+}
+
+.hero-section .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap; /* Impede que os botões quebrem a linha */
+}
+
+.hero-section .btn-primary {
+    background-color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+}
+
+.hero-section .btn-primary:hover {
+    background-color: #218838;
+}
+
+.hero-section .btn-secondary {
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.hero-section .btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+/* Mascote para Desktop (visível apenas em telas maiores) */
+.hero-mascot-desktop {
+    display: none; /* Escondido por padrão em mobile */
+    position: absolute; /* POSIÇÃO ABSOLUTA para grudar no fundo */
+    bottom: 0; /* GRUDADO NO FUNDO DO HEADER */
+    right: 5%; /* Posição da direita para a esquerda. Ajuste esta porcentagem se quiser! */
+    z-index: 1; /* Fica ATRÁS do texto e botões */
+    width: 480px; /* ONDE MUDAR O TAMANHO DO MASCOTE DE DESKTOP (width) */
+    max-width: 40vw; /* Escala até 40% da largura da viewport. Ajuste para controlar o tamanho máximo */
+    pointer-events: none; /* Não bloqueia cliques */
+}
+.hero-mascot-desktop img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Mascote para Mobile (visível apenas em telas menores) */
+.hero-mascot-mobile {
+    display: block; /* Visível por padrão em mobile */
+    position: relative; /* Participa do fluxo normal para ordenação */
+    z-index: 1; /* Fica ATRÁS do texto e botões */
+    order: 2; /* Ordem para mobile: 2º (depois do grupo de conteúdo) */
+    margin-top: 20px; /* Espaço entre o grupo de conteúdo e o mascote mobile */
+    margin-bottom: 20px; /* Espaço entre o mascote mobile e os botões */
+    width: 90%; /* ONDE MUDAR O TAMANHO DO MASCOTE DE MOBILE (width) */
+    max-width: 450px; /* Limite máximo para o mascote em mobile */
+}
+.hero-mascot-mobile img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* Media Queries para Desktop (a partir de 992px) */
+@media (min-width: 992px) {
+    .hero-section {
+        flex-direction: row; /* Mascote vai para o lado */
+        justify-content: flex-start; /* Alinha o hero-content-group à esquerda */
+        align-items: center; /* Centraliza verticalmente o bloco de conteúdo */
+        padding: var(--section-padding) 50px;
+        text-align: left; /* Alinhamento geral do container principal */
+    }
+
+    /* O GRUPO DE CONTEÚDO (texto + botões) */
+    .hero-content-group {
+        order: unset; /* Remove order de mobile, volta para ordem HTML (primeiro flex item) */
+        flex-shrink: 1; /* Permite que o grupo encolha se precisar */
+        flex-grow: 1; /* Permite que o grupo cresça se houver espaço */
+        max-width: 750px; /* Largura máxima para o bloco de texto/botões em desktops padrão */
+        margin-bottom: 0; /* Remove margem de mobile */
+        margin-right: 80px; /* <<< GAP PARA DESKTOPS PADRÃO (992px+). ESTE É O GAP ENTRE O TEXTO E O MASCOTE. >>> */
+        align-items: center; /* Centraliza o conteúdo dentro deste grupo horizontalmente (para o texto e botões) */
+    }
+
+    /* Conteúdo de Texto (Titulo e Subtitulo) dentro do grupo */
+    .hero-text-content {
+        text-align: center; /* Garante que o texto fique centralizado dentro do seu bloco */
+    }
+
+    .hero-section h1 {
+        font-size: 3.8em; /* Tamanho da fonte do título para DESKTOP (992px+) */
+        margin-bottom: 12px; /* Espaço para h1 em desktop */
+    }
+
+    .hero-section .subtitle {
+        font-size: 1.6em; /* Aumenta o subtítulo para desktop */
+        margin-bottom: 25px; /* Espaço entre subtitulo e botões em desktop */
+    }
+
+    /* Container para os Botões dentro do grupo */
+    .hero-buttons-container {
+        flex-direction: row; /* Botões lado a lado em desktop */
+        justify-content: center; /* Centraliza os botões dentro do seu container */
+        gap: 15px; /* Gap entre os botões em desktop */
+        max-width: 100%; /* Ocupa a largura total do hero-content-group */
+    }
+
+    .hero-mascot-desktop {
+        display: block; /* MOSTRA O MASCOTE DE DESKTOP */
+        width: 480px; /* ONDE MUDAR O TAMANHO DO MASCOTE DE DESKTOP (width) */
+        max-width: 40vw; /* Ajuda na responsividade em telas muito grandes */
+        flex-shrink: 0; /* Impede que o mascote encolha menos que seu width */
+    }
+
+    .hero-mascot-mobile {
+        display: none; /* ESCONDE O MASCOTE DE MOBILE EM DESKTOP */
+    }
+}
+
+/* Nova Media Query para Telas MUITO GRANDES (Ex: 1400px ou mais) */
+@media (min-width: 1400px) {
+    .hero-section {
+        max-width: 1700px; /* <<< AJUSTE AQUI: Largura MÁXIMA da seção inteira. Aumentado para preencher mais a tela. >>> */
+        margin: 0 auto; /* Centraliza a seção inteira na tela */
+        padding-left: 100px; /* Padding generoso nas laterais da seção centralizada */
+        padding-right: 600px;
+        justify-content: center; /* <<< MUDANÇA IMPORTANTE: Centraliza o bloco de conteúdo e o mascote juntos. >>> */
+        gap: 40px; /* <<< MUDANÇA IMPORTANTE: ESTE É O SEU "MENOR GAP"! Espaço ENTRE o hero-content-group e o mascote. Ajuste este valor. >>> */
+    }
+
+    .hero-content-group {
+        flex-shrink: 0; /* Impede que este grupo encolha muito se a tela for pequena dentro dos 1400px */
+        flex-grow: 0; /* Impede que cresça demais */
+        max-width: 1000px; /* <<< AJUSTE AQUI: AUMENTADO MUITO para dar espaço aos títulos maiores sem quebrar a linha. >>> */
+        width: auto; /* Deixa o conteúdo ditar a largura, até o max-width */
+        margin-right: 0; /* <<< MUITO IMPORTANTE: Remove o margin-right daqui, pois o 'gap' da seção controlará o espaçamento. >>> */
+    }
+    
+    .hero-section h1 {
+        font-size: 5em; /* <<< AJUSTE AQUI: FONTE MAIOR para telas GIGANTES. >>> */
+        line-height: 1.1; /* Ajuste a altura da linha se necessário */
+    }
+
+    .hero-section .subtitle {
+        font-size: 2.1em; /* <<< AJUSTE AQUI: SUBTÍTULO MAIOR para telas GIGANTES. >>> */
+    }
+
+    .hero-mascot-desktop {
+        width: 550px; /* <<< AJUSTE AQUI: MASCOTE MAIOR para telas GIGANTES. >>> */
+        max-width: 35vw; /* Continua responsivo, mas começa de um tamanho maior */
+    }
+}
+
+
+/* Ajustes para tablets ou tamanhos intermediários (mantém o layout mobile, mas ajusta tamanhos) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .hero-section {
+        padding: var(--section-padding) 30px;
+    }
+    .hero-section h1 {
+        font-size: 2.8em; /* Ajustado fonte do título para tablets */
+    }
+    .hero-section .subtitle {
+        font-size: 1.2em; /* Ajustado fonte do subtítulo para tablets */
+    }
+    .hero-mascot-mobile {
+        width: 80%; /* ONDE MUDAR O TAMANHO DO MASCOTE DE TABLET (width) */
+        max-width: 400px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+}
+
+/* ------------------------------------- */
+/* 4. Seção Sobre a Empresa              */
+/* ------------------------------------- */
+.sobre-section {
+    padding: var(--section-padding) 20px;
+    background-color: white;
+    color: var(--text-color);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sobre-section .container {
+    max-width: var(--container-width, 1100px);
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    color: var(--primary-blue);
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+.sobre-content {
+    display: block;
+    text-align: left;
+}
+
+/* Imagem do mascote que vai flutuar */
+.mascote-sobre-float-left {
+    float: left; /* Default para desktop / larger screens */
+    margin-right: 30px; /* Default margin */
+    width: 300px; /* Default width */
+    max-width: 100%;
+    height: auto;
+    display: block;
+
+    /* Sombra padrão para dar um pouco de profundidade */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); 
+
+    /* MUITO IMPORTANTE: Garante que TODAS as transições sejam suaves */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Mantenha esta transição aqui */
+    
+    /* Sugestão de otimização */
+    will-change: transform, box-shadow; 
+}
+
+/* Efeito de hover "descolado" para a imagem do mascote */
+.mascote-sobre-float-left:hover {
+    transform: translateY(-10px) scale(1.04) !important; /* FORÇA a transformação no hover */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25) !important; /* FORÇA a sombra no hover */
+}
+
+.sobre-text {
+    font-family: var(--font-body);
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.sobre-text p {
+    margin-bottom: 20px;
+}
+
+.sobre-text p:last-child {
+    margin-bottom: 0;
+}
+
+.sobre-text strong {
+    color: var(--highlight-text-color);
+}
+
+.founder-link {
+    color: var(--primary-blue);
+    font-weight: bold;
+    text-decoration: none;
+    position: relative;
+}
+
+.founder-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    display: block;
+    margin-top: 2px;
+    right: 0;
+    background: var(--highlight-text-color);
+}
+
+.founder-link:hover {
+    color: var(--highlight-text-color);
+}
+
+.founder-link:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--highlight-text-color);
+}
+
+.final-thought {
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid var(--border-color);
+    color: var(--dark-grey);
+}
+
+.clear-float {
+    clear: both;
+    height: 0;
+    overflow: hidden;
+}
+
+
+/* Media Queries para Desktop (a partir de 992px) */
+@media (min-width: 992px) {
+    .section-title {
+        font-size: 3em;
+    }
+
+    .mascote-sobre-float-left {
+        float: left;
+        width: 450px;
+        margin: 0 40px 15px 0;
+        /* IMPORTANTE: NÃO redefina transform ou box-shadow aqui, */
+        /* para não sobrescrever o hover definido no seletor base. */
+        /* Apenas as propriedades de layout como float, width, margin são redefinidas. */
+    }
+
+    .sobre-text {
+        font-size: 1.15em;
+    }
+}
+
+/* Media Query para Telas MUITO GRANDES (Ex: 1400px ou mais) */
+@media (min-width: 1400px) {
+    .section-title {
+        font-size: 3.5em;
+    }
+
+    .mascote-sobre-float-left {
+        width: 500px;
+        margin: 0 30px 20px 0;
+        /* Novamente, não redefina transform ou box-shadow aqui. */
+    }
+
+    .sobre-text {
+        font-size: 1.25em;
+    }
+    
+    .sobre-text p {
+        margin-bottom: 25px;
+    }
+}
+
+/* Media Query para Mobile (max-width: 768px) */
+/* Este bloco é CRUCIAL para garantir que o hover não apareça em mobile */
+@media (max-width: 768px) {
+    .mascote-sobre-float-left {
+        float: none; /* Remove o float para que a imagem possa ser centralizada */
+        margin: 0 auto 20px auto; /* Centraliza a imagem e adiciona margem inferior */
+        display: block; /* Garante que 'margin: auto' funcione */
+
+        /* IMPORTANTE: Desativa explicitamente as transformações e sombras em mobile */
+        /* para evitar hovers indesejados em telas de toque. */
+        transform: none !important; 
+        box-shadow: none !important;
+        filter: none !important; 
+    }
+
+    /* Garante que mesmo ao "tocar" (hover em mobile), não haja animação ou sombra */
+    .mascote-sobre-float-left:hover {
+        transform: none !important;
+        box-shadow: none !important;
+        filter: none !important;
+    }
+}
+
+
+
+/* ------------------------------------- */
+/* 5. Seção Por que o Orangotango?       */
+/* ------------------------------------- */
+#porque-o-tango {
+    padding: var(--section-padding) 20px; /* Herda o padding da section */
+    background-color: var(--light-grey, #f8f9fa); /* Fundo cinza claro */
+    color: var(--text-color); /* Cor do texto padrão */
+    text-align: center; /* Centraliza o título */
+    position: relative;
+    overflow: hidden; /* Importante para conter o float */
+}
+
+#porque-o-tango .container {
+    max-width: var(--container-width, 1100px);
+    margin: 0 auto;
+}
+
+#porque-o-tango h2 { /* Estilo para o título da seção */
+    font-family: var(--font-heading);
+    font-size: 2.5em; /* Mesma fonte e tamanho do .section-title */
+    color: var(--primary-blue);
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+#porque-o-tango .tango-content {
+    display: block;
+    text-align: left; /* Alinha o texto à esquerda dentro do container */
+    margin-top: 40px; /* Espaço abaixo do título da seção */
+}
+
+/* Imagem do mascote que vai flutuar à DIREITA */
+.mascote-tango-float-right {
+    float: right; /* Flutua para a direita */
+    margin-left: 30px; /* Espaço entre a imagem e o texto à esquerda */
+    margin-bottom: 20px; /* Espaço abaixo da imagem (se o texto quebra antes) */
+    
+    /* TAMANHO AJUSTADO AQUI */
+    width: 250px; /* Largura padrão (desktop menor), diminuída para proporcionalidade */
+    max-width: 100%; /* Garante que nunca seja maior que o pai */
+    height: auto; /* Mantém a proporção da imagem */
+    display: block;
+    
+    background-color: var(--light-grey); /* FUNDO BRANCO PARA A ILUSTRAÇÃO */
+    padding: 15px; /* Adiciona um pequeno padding para o fundo branco ficar visível */
+    box-sizing: border-box; /* Inclui padding na largura/altura */
+    
+    /* Borda arredondada e borda sutil adicionadas */
+    border-radius: 10px; /* Bordas arredondadas para a imagem */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12); 
+
+    /* Sombra e transições como no .mascote-sobre-float-left */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
+    will-change: transform, box-shadow, border-color; 
+}
+
+
+/* Estilo para o conteúdo de texto, igual ao .sobre-text */
+#porque-o-tango .tango-text-content {
+    font-family: var(--font-body);
+    font-size: 1.1em; /* Mesma fonte e tamanho do .sobre-text */
+    line-height: 1.6; /* Mesma altura de linha do .sobre-text */
+    color: var(--text-color); /* Mesma cor de texto */
+}
+
+#porque-o-tango .tango-text-content p {
+    margin-bottom: 20px; /* Mesma margem entre parágrafos do .sobre-text p */
+}
+
+#porque-o-tango .tango-text-content p:last-child {
+    margin-bottom: 0;
+}
+
+#porque-o-tango .tango-text-content strong {
+    color: var(--highlight-text-color); /* Mesma cor de destaque do .sobre-text strong */
+    font-weight: 700;
+}
+
+
+/* Media Queries para Desktop (a partir de 992px) */
+@media (min-width: 992px) {
+    #porque-o-tango h2 {
+        font-size: 3em; /* Adapta o tamanho do título como no .section-title */
+    }
+
+    .mascote-tango-float-right {
+        width: 300px; /* Largura da imagem em desktop, como .mascote-sobre-float-left */
+        margin: 0 0 15px 40px; /* Top, Right, Bottom, Left - margem ajustada para float right */
+    }
+
+    #porque-o-tango .tango-text-content {
+        font-size: 1.15em; /* Adapta o tamanho do texto como no .sobre-text */
+    }
+}
+
+/* Media Query para Telas MUITO GRANDES (Ex: 1400px ou mais) */
+@media (min-width: 1400px) {
+    #porque-o-tango h2 {
+        font-size: 3.5em; /* Adapta o tamanho do título */
+    }
+
+    .mascote-tango-float-right {
+        width: 400px; /* Largura da imagem em telas muito grandes */
+        margin: 0 0 20px 30px; /* Margem ajustada */
+    }
+
+    #porque-o-tango .tango-text-content {
+        font-size: 1.25em; /* Adapta o tamanho do texto */
+    }
+    
+    #porque-o-tango .tango-text-content p {
+        margin-bottom: 25px; /* Adapta o espaçamento entre parágrafos */
+    }
+}
+
+/* Media Query para Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    .mascote-tango-float-right {
+        float: none; /* Remove o float em mobile */
+        margin: 0 auto 20px auto; /* Centraliza a imagem e adiciona margem inferior */
+        display: block; /* Garante que 'margin: auto' funcione */
+        width: 70%; /* Ajusta a largura para mobile */
+        max-width: 250px; /* Limite de tamanho no mobile para evitar que fique gigante */
+        
+        /* Desativa explicitamente as transformações e sombras em mobile */
+        transform: none !important; 
+        box-shadow: none !important;
+        filter: none !important; /* Para garantir */
+        padding: 10px; /* Padding menor no mobile */
+    }
+
+    /* Garante que mesmo ao "tocar" (hover em mobile), não haja animação ou sombra */
+    .mascote-tango-float-right:hover {
+        transform: none !important;
+        box-shadow: none !important;
+        filter: none !important;
+    }
+
+    #porque-o-tango .tango-text-content {
+        margin-top: 0; /* Remove margem extra */
+    }
+}
+
+
+
+/* ------------------------------------- */
+/* 4.1. Nova Seção: Teoria à Conquista   */
+/* ------------------------------------- */
+#teoria-conquista {
+    background-color: white; /* Fundo branco ou outro claro */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Sombra sutil para profundidade */
+    border-bottom: 1px solid var(--border-color); /* Borda inferior sutil */
+    text-align: center; /* Centraliza o conteúdo horizontalmente */
+}
+
+#teoria-conquista .container {
+    max-width: var(--container-width, 1100px);
+    margin: 0 auto;
+    text-align: left; /* Garante que os parágrafos dentro do container fiquem à esquerda */
+}
+
+#teoria-conquista h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-grey);
+    font-family: var(--font-heading);
+    font-size: 2.5em; /* Ajustado para um bom tamanho */
+    line-height: 1.3;
+}
+
+#teoria-conquista p {
+    max-width: 800px; /* Limita a largura do texto para melhor leitura */
+    margin: 0 auto 20px auto; /* Centraliza o parágrafo e adiciona margem inferior */
+    font-family: var(--font-body);
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: var(--text-color);
+    text-align: justify; /* Justifica o texto */
+    letter-spacing: 0.02em; /* Espaçamento entre letras sutil */
+}
+
+#teoria-conquista p strong {
+    color: var(--highlight-text-color); /* Usa a cor de destaque que definimos */
+    font-weight: 700;
+}
+
+.call-to-action-phrase {
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid var(--border-color);
+    color: var(--primary-blue); /* Cor de destaque para a chamada final */
+    text-align: center !important; /* Centraliza esta frase */
+    font-size: 1.2em;
+}
+
+/* Responsividade para a nova seção */
+@media (max-width: 768px) {
+    #teoria-conquista h2 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    #teoria-conquista p {
+        font-size: 1em;
+        text-align: left; /* Alinha à esquerda em mobile */
+        letter-spacing: normal;
+    }
+    .call-to-action-phrase {
+        font-size: 1.1em;
+    }
+}
+
+
+/* ------------------------------------- */
+/* 4.2 Seções de Conteúdo (Geral)         */
+/* ------------------------------------- */
+
+/* Estilo para a seção de Importância do Portfólio */
+#importancia-portfolio {
+    position: relative; /* Essencial para o pseudo-elemento ::before */
+    background-color: var(--light-gray); /* Fundo padrão, caso a imagem não carregue */
+    padding: 80px 0; /* Espaçamento vertical */
+
+    /* Imagem de Fundo */
+    background-image: url('Papel_de_Fundo.jpeg'); /* ATUALIZE COM O CAMINHO E NOME DA SUA IMAGEM */
+    background-size: cover; /* Cobre toda a área da seção */
+    background-position: center center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita repetição */
+    background-attachment: fixed; /* Efeito parallax (imagem fixa ao scrollar) */
+    overflow: hidden; /* Garante que nada transborde */
+}
+
+/* Camada transparente (overlay) sobre a imagem de fundo */
+#importancia-portfolio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(var(--dark-grey-rgb, 34, 34, 34), 0.5); /* Cor escura com 70% de opacidade */
+    /* Você pode ajustar a cor e opacidade (ex: rgba(var(--primary-blue-rgb, 42, 97, 196), 0.6) para um azulado) */
+    z-index: 1; /* Fica acima da imagem, mas abaixo do conteúdo */
+}
+
+/* Garante que o conteúdo e os cards fiquem acima do overlay */
+#importancia-portfolio .container {
+    position: relative;
+    z-index: 2; /* Garante que o container (e seus filhos) fique acima do ::before */
+}
+
+#importancia-portfolio h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 2.8em; /* Levemente maior para destaque */
+    color: var(--white); /* Cor branca para o título sobre o fundo escuro/transparente */
+    position: relative; /* Essencial para z-index funcionar */
+    z-index: 2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Pequena sombra para legibilidade */
+}
+
+#importancia-portfolio p {
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+    color: var(--white); /* Cor branca para o parágrafo sobre o fundo */
+    position: relative;
+    z-index: 2;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Pequena sombra para legibilidade */
+}
+
+/* Estilo para a grade de features (Importância do Portfólio) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    text-align: center;
+    position: relative; /* Essencial para z-index funcionar */
+    z-index: 2; /* Garante que a grade fique acima do overlay */
+}
+
+.feature-item {
+    background-color: rgba(var(--white-rgb, 255, 255, 255), 0.9); /* Fundo branco semi-transparente */
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); /* Sombra mais evidente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    position: relative; /* Essencial para z-index funcionar */
+    z-index: 2; /* Garante que cada item fique acima do overlay */
+    overflow: hidden; /* Para garantir que bordas e outros efeitos internos funcionem bem */
+}
+
+.feature-item:hover {
+    transform: translateY(-8px); /* Efeito sutil ao passar o mouse, mais intenso */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25); /* Sombra mais forte no hover */
+    background-color: var(--white); /* Fica totalmente opaco no hover */
+}
+
+.feature-item i { /* Estilo para ícones, se usar Font Awesome ou SVG */
+    font-size: 3em;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    display: block; /* Para centralizar */
+}
+
+.feature-item span::before {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", "Android Emoji", sans-serif;
+    font-size: 3.5em; /* Aumentei o tamanho do emoji */
+    color: var(--primary-blue);
+    display: block;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Emojis específicos para cada feature-item */
+.feature-item .icon-habilidades::before {
+    content: '💻'; /* Notebook/Computador - Para habilidades técnicas */
+}
+
+.feature-item .icon-multidao::before {
+    content: '🏆'; /* Troféu - Para destaque */
+}
+
+.feature-item .icon-portas::before {
+    content: '🚪'; /* Porta aberta - Para oportunidades */
+}
+
+.feature-item .icon-marca::before {
+    content: '⭐'; /* Estrela - Para marca pessoal/reputação */
+}
+
+.feature-item .icon-conexao::before {
+    content: '🤝'; /* Aperto de mãos - Para conexões/networking */
+}
+
+.feature-item .icon-visibilidade::before {
+    content: '💡'; /* Lâmpada/Ideia - Para visibilidade/otimização */
+}
+
+.feature-item h3 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey); /* Cor do texto padrão para o h3 */
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.feature-item p {
+    color: var(--dark-grey) !important;
+    font-size: 1.10em;
+    line-height: 1.7;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+     #importancia-portfolio {
+        background-image: url('Plano_de_Fundo_Tela_menor.jpeg'); /* Use o caminho para a sua imagem vertical para mobile */
+        background-position: center top; /* Ajuste a posição se necessário */
+        background-attachment: scroll; /* Remover efeito parallax em mobile pode melhorar a performance */
+    }
+    #importancia-portfolio h2 {
+        font-size: 2em; /* Título menor em telas menores */
+    }
+    #importancia-portfolio p {
+        font-size: 0.9em;
+    }
+    .feature-item {
+        padding: 20px; /* Reduz padding dos cards em telas menores */
+    }
+    .feature-item span::before {
+        font-size: 3em; /* Emojis um pouco menores */
+    }
+}
+
+
+/* ------------------------------------- */
+/* 4.3. Nova Seção: Análise Expressa de Perfil */
+/* ------------------------------------- */
+#servico-analise-expressa-section {
+    background-color: white;
+    padding: var(--section-padding) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#servico-analise-expressa-section h2 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.servico-analise-expressa-main-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 60px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.servico-analise-expressa-text {
+    flex: 2;
+    padding-right: 20px;
+}
+
+.servico-analise-expressa-text p {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.servico-analise-expressa-text p strong {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.servico-analise-expressa-text .btn {
+    margin: 30px auto 0 auto;
+    display: block;
+    width: fit-content;
+}
+
+.servico-analise-expressa-image-wrapper {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    background-image: url('Fundo_analise_FeedBack.jpg'); /* Caminho para a nova imagem de fundo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    perspective: 1000px;
+    overflow: visible;
+}
+
+.servico-analise-expressa-image-wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    background-image: url('Fundo_analise_FeedBack.jpg');
+}
+
+.servico-analise-expressa-image-wrapper img {
+    max-width: 130%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.servico-analise-expressa-image-wrapper:hover img {
+    transform: scale(1.15) rotateY(7deg) translateY(-15px);
+    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.35)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+#servico-analise-expressa-section .call-to-action-phrase {
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+
+.servico-analise-expressa-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 992px) {
+    .servico-analise-expressa-main-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        padding-bottom: 30px;
+    }
+
+    .servico-analise-expressa-text {
+        order: 2;
+        padding-right: 0;
+        text-align: center;
+    }
+    
+    .servico-analise-expressa-text p {
+        text-align: left;
+        font-size: 1em;
+    }
+
+    .servico-analise-expressa-image-wrapper {
+        order: 1;
+        flex: none;
+        width: 90%;
+        max-width: 350px;
+        margin: 0 auto;
+        min-height: auto;
+        padding: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important;
+        background-image: url('Fundo_analise_FeedBack.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .servico-analise-expressa-image-wrapper:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        background-image: url('Fundo_analise_FeedBack.jpg');
+    }
+
+    .servico-analise-expressa-image-wrapper img {
+        max-width: 100%;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        transform: none !important;
+    }
+    .servico-analise-expressa-image-wrapper:hover img {
+        transform: none;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    #servico-analise-expressa-section .call-to-action-phrase {
+        font-size: 1.1em;
+        margin-bottom: 40px;
+    }
+
+    .servico-analise-expressa-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #servico-analise-expressa-section h2 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+}
+
+
+/* ------------------------------------- */
+/* 4.4. Seções de Serviços Destacados    */
+/* ------------------------------------- */
+
+.servico-destaque {
+    background-color: white; /* Fundo claro para contrastar */
+    padding: var(--section-padding) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.servico-destaque h2 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    text-align: center;
+    margin-bottom: 40px; /* Mais espaço abaixo do título principal */
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Layout principal: texto e imagem do Tango */
+.servico-basico-main-layout {
+    display: flex;
+    flex-direction: row; /* Texto à esquerda, imagem à direita por padrão */
+    align-items: flex-start; /* Alinha o conteúdo ao topo das colunas */
+    gap: 60px; /* Espaçamento maior entre as colunas */
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-bottom: 40px; /* Espaço antes da frase final e dos cards */
+}
+
+.servico-basico-text {
+    flex: 2; /* Ocupa 2/3 do espaço */
+    padding-right: 20px; /* Espaçamento entre o texto e a imagem */
+}
+
+.servico-basico-text h2 { /* Este H2 é o principal, sobreescreve o do container */
+    text-align: left; /* Título alinhado à esquerda na coluna */
+    margin-bottom: 25px;
+    font-size: 2.5em; /* Ajuste para não ficar grande demais na coluna */
+}
+
+.servico-basico-text p {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.servico-basico-text p strong {
+    color: var(--primary-blue); /* Destaca palavras-chave */
+    font-weight: 700;
+}
+
+.servico-basico-text .btn {
+    margin: 30px auto 0 auto;
+    display: block;
+    width: fit-content;
+}
+
+/* Wrapper da imagem do Tango com hover */
+.servico-basico-image-wrapper {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    /* --- NOVO FUNDO DE IMAGEM --- */
+    background-image: url('Fundo_Tango_Criacao.png'); /* Substitua pelo caminho correto da sua imagem */
+    background-size: cover; /* Cobre todo o espaço do card */
+    background-position: center; /* Centraliza a imagem de fundo */
+    background-repeat: no-repeat; /* Evita que a imagem se repita */
+    /* --- /NOVO FUNDO DE IMAGEM --- */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    perspective: 1000px;
+    overflow: visible;
+}
+
+.servico-basico-image-wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    background-image: url('Fundo_Tango_Criacao.png');
+}
+
+
+.servico-basico-image-wrapper img {
+    max-width: 130%; /* Mantém o tamanho para sair do card */
+    height: auto;
+    display: block;
+    /* Sombras mais suaves */
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.servico-basico-image-wrapper:hover img {
+    transform: scale(1.1) rotateY(5deg) translateY(-10px);
+    /* Sombras mais suaves no hover também */
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.3)) drop-shadow(0 8px 15px rgba(0, 0, 0, 0.2));
+}
+
+/* Estilo para a frase final que se estende */
+.call-to-action-phrase {
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 30px; /* Espaço acima */
+    padding-top: 15px;
+    border-top: 2px solid var(--border-color); /* Linha divisória */
+    color: var(--primary-blue);
+    text-align: center !important;
+    font-size: 1.2em;
+    max-width: 900px; /* Limita a largura para melhor leitura */
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 60px; /* Espaço antes dos cards de benefícios */
+}
+
+/* Cards de Benefícios */
+.servico-basico-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 3 colunas, ajusta para telas menores */
+    gap: 30px; /* Espaçamento entre os cards */
+    margin-top: 40px;
+}
+
+.benefit-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    text-align: center;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.benefit-card:hover {
+    transform: translateY(-12px); /* Descola o card 12px para cima */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); /* Sombra mais forte e espalhada para simular levantamento */
+}
+
+.benefit-card .emoji {
+    font-size: 3.5em; /* Emojis grandes e impactantes */
+    display: block; /* Para o emoji ocupar sua própria linha */
+    margin-bottom: 15px;
+    line-height: 1; /* Alinha o emoji verticalmente */
+}
+
+.benefit-card h3 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.benefit-card p {
+    font-family: var(--font-body);
+    font-size: 1em;
+    line-height: 1.7;
+    color: var(--text-color);
+    text-align: center; /* Texto dos cards centralizado */
+}
+
+.benefit-card p strong {
+    color: var(--primary-blue); /* Cor de destaque para o texto em negrito */
+}
+
+/* --- Responsividade para a seção de serviço básico --- */
+@media (max-width: 992px) {
+    .servico-basico-main-layout {
+        flex-direction: column; /* Colunas empilhadas em telas menores */
+        align-items: center; /* Centraliza itens */
+        gap: 40px;
+        padding-bottom: 30px;
+    }
+
+    .servico-basico-text {
+        order: 2; /* Texto depois da imagem */
+        padding-right: 0;
+        text-align: center; /* Alinha texto e botão ao centro em mobile */
+    }
+    
+    .servico-basico-text h2 {
+        text-align: center; /* Título centralizado em mobile */
+        font-size: 2.2em;
+    }
+
+    .servico-basico-text p {
+        text-align: left; /* Parágrafos justificam em mobile, mas podem ser left também */
+        font-size: 1em;
+    }
+
+    .servico-basico-image-wrapper {
+        order: 1;
+        flex: none;
+        width: 90%;
+        max-width: 350px;
+        margin: 0 auto;
+        min-height: auto;
+        padding: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important;
+        /* --- Importante para mobile: Garante que a imagem de fundo seja aplicada aqui também --- */
+        background-image: url('Fundo_Tango_Criacao.png'); /* <- Repita o caminho aqui */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        /* --- /Importante para mobile --- */
+    }
+    .servico-basico-image-wrapper:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        /* Mantém a mesma imagem de fundo no hover mobile */
+        background-image: url('Fundo_Tango_Criacao.png'); /* <- Repita o caminho aqui */
+    }
+
+    .servico-basico-image-wrapper img {
+        max-width: 100%;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        transform: none !important;
+    }
+    .servico-basico-image-wrapper:hover img {
+        transform: none;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+
+
+    .servico-basico-text .btn {
+        display: block; /* Botão ocupa largura total em mobile */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .call-to-action-phrase {
+        font-size: 1.1em;
+        margin-bottom: 40px;
+    }
+
+    .servico-basico-benefits-grid {
+        grid-template-columns: 1fr; /* Uma coluna em telas muito pequenas */
+        gap: 20px;
+    }
+        .benefit-card:hover {
+        transform: translateY(-8px); /* Efeito de descolamento um pouco menor em mobile */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* Sombra ajustada para mobile */
+    }
+}
+
+@media (max-width: 768px) {
+    .servico-destaque h2 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+    .servico-basico-image-wrapper {
+        padding: 15px; /* Reduz padding do wrapper da imagem */
+    }
+    .benefit-card {
+        padding: 25px;
+    }
+    .benefit-card .emoji {
+        font-size: 3em;
+    }
+}
+
+/* ------------------------------------- */
+/* 4.5. Nova Seção: Pacote Completo (Portfólio Web) */
+/* ------------------------------------- */
+#servico-portfolio-web-section {
+    background-color: var(--white); /* Fundo branco para contrastar com a seção anterior (light-grey) */
+    padding: var(--section-padding) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#servico-portfolio-web-section h2 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.servico-portfolio-web-main-layout {
+    display: flex;
+    flex-direction: row; /* IMAGEM NA ESQUERDA, TEXTO NA DIREITA */
+    align-items: center;
+    gap: 60px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.servico-portfolio-web-text {
+    flex: 2; /* Ocupa 2/3 do espaço */
+    padding-left: 20px; /* Espaçamento entre a imagem e o texto */
+}
+
+.servico-portfolio-web-text p {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.servico-portfolio-web-text p strong {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.servico-portfolio-web-text .btn {
+    margin: 30px auto 0 auto;
+    display: block;
+    width: fit-content;
+}
+
+.servico-portfolio-web-image-wrapper {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    background-image: url('Fundo_para_Tango_Portfolio.png'); /* Caminho para sua nova imagem de fundo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    perspective: 1000px;
+    overflow: visible;
+}
+
+.servico-portfolio-web-image-wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    background-image: url('Fundo_para_Tango_Portfolio.png'); /* Manter a mesma no hover */
+}
+
+.servico-portfolio-web-image-wrapper img {
+    max-width: 150%; /* Permite que a imagem do mascote "saia" um pouco do wrapper */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.servico-portfolio-web-image-wrapper:hover img {
+    transform: scale(1.15) rotateY(-7deg) translateY(-15px); /* Rotação para a esquerda para espelhar o anterior */
+    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.35)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* Call to action phrase - reutiliza o estilo geral, apenas se necessário ajuste de margens */
+#servico-portfolio-web-section .call-to-action-phrase {
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+
+/* Benefit Cards - reutiliza o estilo geral, apenas com classes de grid específicas */
+.servico-portfolio-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 992px) {
+    .servico-portfolio-web-main-layout {
+        flex-direction: column; /* Colunas empilhadas em telas menores */
+        align-items: center;
+        gap: 40px;
+        padding-bottom: 30px;
+    }
+
+    .servico-portfolio-web-text {
+        order: 2; /* Texto depois da imagem em mobile */
+        padding-left: 0;
+        text-align: center;
+    }
+    
+    .servico-portfolio-web-text p {
+        text-align: left; /* Parágrafos justificados/alinhados à esquerda em mobile */
+        font-size: 1em;
+    }
+
+    .servico-portfolio-web-image-wrapper {
+        order: 1; /* Imagem primeiro em mobile */
+        flex: none;
+        width: 90%;
+        max-width: 350px;
+        margin: 0 auto;
+        min-height: auto;
+        padding: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important;
+        background-image: url('Fundo_para_Tango_Portfolio.png'); /* Manter imagem de fundo em mobile */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .servico-portfolio-web-image-wrapper:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        background-image: url('Fundo_para_Tango_Portfolio.png');
+    }
+
+    .servico-portfolio-web-image-wrapper img {
+        max-width: 100%;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        transform: none !important;
+    }
+    .servico-portfolio-web-image-wrapper:hover img {
+        transform: none;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    #servico-portfolio-web-section .call-to-action-phrase {
+        font-size: 1.1em;
+        margin-bottom: 40px;
+    }
+
+    .servico-portfolio-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #servico-portfolio-web-section h2 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+}
+
+
+/* ------------------------------------- */
+/* 4.6. Nova Seção: Desenvolvimento Web Personalizado */
+/* ------------------------------------- */
+#servico-dev-web-section {
+    background-color: white; /* Contraste com a seção anterior */
+    padding: var(--section-padding) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#servico-dev-web-section h2 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.servico-dev-web-main-layout {
+    display: flex;
+    flex-direction: row; /* IMAGEM NA DIREITA, TEXTO NA ESQUERDA */
+    align-items: center;
+    gap: 60px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.servico-dev-web-text {
+    flex: 2; /* Ocupa 2/3 do espaço */
+    padding-right: 20px; /* Espaçamento entre o texto e a imagem */
+}
+
+.servico-dev-web-text p {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.servico-dev-web-text p strong {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.servico-dev-web-text .btn {
+    margin: 30px auto 0 auto;
+    display: block;
+    width: fit-content;
+}
+
+.servico-dev-web-image-wrapper {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    background-image: url('Fundo_3_Web.png'); /* Caminho para sua imagem de fundo específica para dev web */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    perspective: 1000px;
+    overflow: visible;
+}
+
+.servico-dev-web-image-wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    background-image: url('Fundo_3_Web.png'); /* Manter a mesma no hover */
+}
+
+.servico-dev-web-image-wrapper img {
+    max-width: 150%; /* Permite que a imagem do mascote "saia" um pouco do wrapper */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.servico-dev-web-image-wrapper:hover img {
+    transform: scale(1.15) rotateY(7deg) translateY(-15px); /* Rotação para a direita */
+    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.35)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* Call to action phrase - reutiliza o estilo geral, apenas se necessário ajuste de margens */
+#servico-dev-web-section .call-to-action-phrase {
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+
+/* Benefit Cards - reutiliza o estilo geral, apenas com classes de grid específicas */
+.servico-dev-web-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 992px) {
+    .servico-dev-web-main-layout {
+        flex-direction: column; /* Colunas empilhadas em telas menores */
+        align-items: center;
+        gap: 40px;
+        padding-bottom: 30px;
+    }
+
+    .servico-dev-web-text {
+        order: 2; /* Texto depois da imagem em mobile */
+        padding-right: 0;
+        text-align: center;
+    }
+    
+    .servico-dev-web-text p {
+        text-align: left; /* Parágrafos justificados/alinhados à esquerda em mobile */
+        font-size: 1em;
+    }
+
+    .servico-dev-web-image-wrapper {
+        order: 1; /* Imagem primeiro em mobile */
+        flex: none;
+        width: 90%;
+        max-width: 450px;
+        margin: 0 auto;
+        min-height: auto;
+        padding: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important;
+        background-image: url('Fundo_3_Web.png'); /* Manter imagem de fundo em mobile */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .servico-dev-web-image-wrapper:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        background-image: url('Fundo_3_Web.png');
+    }
+
+    .servico-dev-web-image-wrapper img {
+        max-width: 100%;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        transform: none !important;
+    }
+    .servico-dev-web-image-wrapper:hover img {
+        transform: none;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    #servico-dev-web-section .call-to-action-phrase {
+        font-size: 1.1em;
+        margin-bottom: 40px;
+    }
+
+    .servico-dev-web-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #servico-dev-web-section h2 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+}
+
+
+/* ------------------------------------- */
+/* 4.7. Nova Seção: Análise e Soluções de Dados para Empresas */
+/* ------------------------------------- */
+#servico-dados {
+    background-color: white; /* Seção de dados pode ter o mesmo background claro ou alternar */
+    padding: var(--section-padding) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#servico-dados h2 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.servico-dados-main-layout {
+    display: flex;
+    flex-direction: row; /* IMAGEM NA ESQUERDA, TEXTO NA DIREITA */
+    align-items: center;
+    gap: 60px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.servico-dados-text {
+    flex: 2; /* Ocupa 2/3 do espaço */
+    padding-left: 20px; /* Espaçamento entre o texto e a imagem */
+}
+
+.servico-dados-text p {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.servico-dados-text p strong {
+    color: var(--primary-blue); /* Ou ajuste para uma cor que combine com a seção de dados, ex: var(--accent-color) */
+    font-weight: 700;
+}
+
+.servico-dados-text .btn {
+    margin: 30px auto 0 auto;
+    display: block;
+    width: fit-content;
+}
+
+.servico-dados-image-wrapper {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    background-image: url('Fundo_Analise_Dados.png'); /* Caminho para sua imagem de fundo específica para dados */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px; /* Altura mínima similar à seção de web dev */
+    perspective: 1000px;
+    overflow: visible;
+}
+
+.servico-dados-image-wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    background-image: url('Fundo_Analise_Dados.png'); /* Manter a mesma no hover */
+}
+
+.servico-dados-image-wrapper img {
+    max-width: 150%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.servico-dados-image-wrapper:hover img {
+    transform: scale(1.15) rotateY(-7deg) translateY(-15px); /* Rotação para a esquerda para combinar */
+    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.35)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* Call to action phrase */
+#servico-dados .call-to-action-phrase {
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+
+/* Benefit Cards (reutiliza o estilo de .benefit-card) */
+.servico-dados-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 992px) {
+    .servico-dados-main-layout {
+        flex-direction: column; /* Colunas empilhadas em telas menores */
+        align-items: center;
+        gap: 40px;
+        padding-bottom: 30px;
+    }
+
+    .servico-dados-text {
+        order: 2; /* Texto depois da imagem em mobile */
+        padding-left: 0;
+        text-align: center;
+    }
+    
+    .servico-dados-text p {
+        text-align: left; /* Parágrafos justificados/alinhados à esquerda em mobile */
+        font-size: 1em;
+    }
+
+    .servico-dados-image-wrapper {
+        order: 1; /* Imagem primeiro em mobile */
+        flex: none;
+        width: 90%;
+        max-width: 450px;
+        margin: 0 auto;
+        min-height: auto;
+        padding: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important;
+        background-image: url('Fundo_Analise_Dados.png'); /* Manter imagem de fundo em mobile */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .servico-dados-image-wrapper:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        background-image: url('Fundo_Analise_Dados.png');
+    }
+
+    .servico-dados-image-wrapper img {
+        max-width: 100%;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        transform: none !important;
+    }
+    .servico-dados-image-wrapper:hover img {
+        transform: none;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    #servico-dados .call-to-action-phrase {
+        font-size: 1.1em;
+        margin-bottom: 40px;
+    }
+
+    .servico-dados-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #servico-dados h2 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+}
+
+
+
+/* ------------------------------------- */
+/* 5. Pacotes/Serviços                   */
+/* ------------------------------------- */
+.pacotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    justify-content: center; /* Centraliza os itens na grade */
+}
+
+.pacote-card {
+    position: relative; /* Essencial para o posicionamento absoluto do overlay */
+    overflow: hidden;
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid transparent; /* Para a cor de destaque na parte superior */
+}
+
+.pacote-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+.pacote-card h3 {
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    color: var(--dark-grey);
+}
+
+.pacote-card .price {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+}
+
+.pacote-card ul {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 25px;
+    color: var(--text-color);
+    flex-grow: 1; /* Para que a lista ocupe o espaço restante */
+}
+
+.pacote-card ul li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.pacote-card ul li::before { /* Checkmark */
+    content: '✓'; 
+    color: var(--accent-color);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.pacote-card.analise { border-top-color: var(--primary-blue);}
+.pacote-card.basic { border-top-color: var(--primary-blue);}
+.pacote-card.intermediario { border-top-color: var(--secondary-blue);}
+.pacote-card.web-dev { border-top-color: var(--secondary-blue);}
+.pacote-card.data-solutions { border-top: 5px solid var(--accent-color);}
+.pacote-card.completo { border-top-color: var(--accent-color);}
+
+.pacote-card.completo .price {
+    color: var(--accent-color); /* Preço do pacote completo em destaque */
+}
+
+.pacote-card .btn-card {
+    margin-top: auto; /* Empurra o botão para a parte inferior */
+    width: 80%; /* Para não ficar muito grande */
+}
+
+.note {
+    text-align: center;
+    font-size: 0.9em;
+    margin-top: 30px;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* Estilos Específicos para a Oferta do Pacote Completo */
+.pacote-card.completo .price {
+    display: flex; /* Para alinhar o preço antigo e novo */
+    flex-direction: column; /* Coloca o preço antigo acima do novo */
+    align-items: center; /* Centraliza ambos os preços */
+    margin-bottom: 5px; /* Espaço entre o preço e a lista de itens */
+}
+
+.pacote-card.completo .original-price-strike {
+    text-decoration: line-through; /* Cria a linha de corte */
+    color: #888; /* Cor mais suave para o preço antigo */
+    font-size: 1em; /* Um pouco menor que o preço normal, mas visível */
+    font-weight: 400; /* Normal para o preço cortado */
+    margin-bottom: 3px; /* Pequeno espaço entre o preço cortado e o novo */
+}
+
+.pacote-card.completo .new-price {
+    font-size: 1.3em; /* Tamanho GRANDE para o novo preço */
+    font-weight: 700; /* Bem negrito */
+    color: var(--accent-color); /* Use sua cor de destaque (verde, #28a745) para chamar atenção */
+    line-height: 1; /* Ajusta a altura da linha para que o número não ocupe muito espaço vertical */
+}
+
+.pacote-card.completo .offer-highlight {
+    background-color: #fff3cd; /* Um amarelo suave para fundo (cor de alerta) */
+    color: var(--dark-grey); /* Cor do texto */
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-top: 15px; /* Espaço entre o bloco de preço e a mensagem da oferta */
+    margin-bottom: 15px; /* Espaço entre a mensagem da oferta e a lista */
+    border: 1px solid #ffeeba; /* Borda suave */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); /* Sombra sutil */
+    text-align: center;
+}
+
+/* Estilos da Cortina "Em Desenvolvimento" */
+.card-under-development-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(248, 249, 250, 1); /* Aumentado para 99% de opacidade */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza verticalmente */
+    align-items: center; /* Centraliza horizontalmente */
+    text-align: center;
+    z-index: 10; /* Garante que fique por cima do conteúdo do card */
+    padding: 20px; /* Adiciona um padding interno */
+    box-sizing: border-box; /* Inclui padding na largura/altura total */
+    cursor: not-allowed; /* Muda o cursor para indicar que não é clicável */
+    transition: opacity 0.3s ease; /* Transição suave para quando for removido/adicionado */
+}
+
+.card-under-development-overlay .overlay-text {
+    font-family: var(--font-heading, 'Poppins', sans-serif); /* Use sua fonte de título */
+    font-size: 1.8em;
+    color: var(--primary-blue, #007bff); /* Cor principal do seu tema */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.card-under-development-overlay .overlay-subtext {
+    font-family: var(--font-body, 'Open Sans', sans-serif); /* Use sua fonte de corpo */
+    font-size: 1.1em;
+    color: var(--text-color, #555); /* Cor de texto padrão */
+    line-height: 1.5;
+}
+
+/* Estilo para a ilustração do mascote dentro do overlay */
+.card-under-development-overlay .overlay-mascot-icon {
+    max-width: 160px; /* Tamanho da imagem no desktop, ajuste se necessário */
+    height: auto; /* Mantém a proporção */
+    margin-top: 25px; /* Espaço entre o texto e a imagem */
+    opacity: 0.9; /* Levemente transparente para um efeito "suave" */
+    /* Se a imagem já tiver um fundo transparente, a sombra abaixo pode dar um bom efeito */
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1)); 
+    border-radius: 8px; /* Adiciona uma pequena borda arredondada à imagem no overlay */
+}
+
+/* Media Query para responsividade do overlay e ícone */
+@media (max-width: 768px) {
+    .card-under-development-overlay .overlay-text {
+        font-size: 1.5em;
+    }
+    .card-under-development-overlay .overlay-subtext {
+        font-size: 0.9em;
+    }
+    .card-under-development-overlay .overlay-mascot-icon {
+        max-width: 160px; /* Tamanho menor no mobile */
+        margin-top: 15px; /* Margem menor no mobile */
+    }
+}
+
+
+/* ------------------------------------- */
+/* 5.1. Nova Seção: Complementar Estudos (Ebooks CTA) */
+/* ------------------------------------- */
+#complementar-estudos-section {
+    background-color: var(--light-grey); /* Um fundo sutil para a seção */
+    padding: var(--section-padding) 0;
+    text-align: center; /* Centraliza o título e o card */
+}
+
+#complementar-estudos-section .section-title {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ebook-cta-card {
+    background-color: var(--white);
+    border-radius: 20px; /* Borda mais arredondada para o card principal */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    max-width: 900px; /* Largura máxima para o card */
+    margin: 0 auto; /* Centraliza o card */
+    overflow: hidden; /* Garante que o banner arredondado se contenha */
+    display: flex;
+    flex-direction: column;
+}
+
+.ebook-banner-top {
+    width: 100%;
+    height: auto;
+    border-radius: 20px 20px 0 0; /* Apenas o topo arredondado */
+    overflow: hidden; /* Corta a imagem do banner se ela passar da borda arredondada */
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ebook-banner-top .banner-image {
+    width: 100%;
+    height: auto;
+    display: block; /* Remove espaços extras abaixo da imagem */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Opcional: efeito de zoom suave no banner ao passar o mouse */
+.ebook-banner-top:hover .banner-image {
+    transform: scale(1.03);
+}
+
+.ebook-cta-content {
+    padding: 40px 60px; /* AUMENTADO O PADDING LATERAL para dar mais espaço */
+    font-family: var(--font-body);
+    font-size: 1.15em; /* Ligeiramente maior para melhor leitura */
+    line-height: 1.9; /* MAIS ESPAÇO ENTRE LINHAS para fluidez */
+    color: var(--text-color);
+}
+
+.ebook-cta-content p {
+    margin-bottom: 30px; /* MAIS ESPAÇO ENTRE PARÁGRAFOS */
+    text-align: justify;
+}
+
+.ebook-cta-content strong {
+    color: var(--primary-blue); /* Cor de destaque para palavras-chave */
+    font-weight: 700;
+}
+
+/* Estilos da nova seção de oferta */
+.offer-box {
+    background-color: var(--secondary-light-blue, #e0f2f7); /* Um fundo suave para o box de oferta */
+    border-radius: 12px;
+    padding: 30px 40px; /* PADDING AUMENTADO */
+    margin-bottom: 40px; /* Espaço entre a oferta e o texto descritivo */
+    border: 2px solid var(--primary-blue); /* Borda para destaque */
+    text-align: center; /* Centraliza o conteúdo da oferta */
+    position: relative;
+    overflow: hidden;
+}
+
+.offer-box h3 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    font-size: 2em; /* Título maior */
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.offer-box .price {
+    margin-bottom: 15px; /* Mais espaço após o bloco de preço */
+    display: flex; /* Usar flexbox para alinhar os preços */
+    flex-direction: column; /* Empilha os preços um sobre o outro */
+    align-items: center; /* Centraliza os preços horizontalmente */
+}
+
+.offer-box .original-price-strike {
+    color: var(--text-color);
+    font-size: 1.2em; /* Preço original um pouco maior */
+    text-decoration: line-through; /* Risca o preço original */
+    margin-bottom: 5px; /* Espaço entre o preço riscado e o novo */
+    opacity: 0.7;
+    display: block; /* Garante que o span se comporte como bloco para a quebra de linha */
+}
+
+.offer-box .new-price {
+    color: var(--danger-red, #e74c3c); /* Uma cor chamativa para o novo preço */
+    font-family: var(--font-heading);
+    font-size: 3em; /* PREÇO MUITO MAIOR E EM DESTAQUE */
+    font-weight: 700;
+    line-height: 1; /* Para evitar espaçamento extra */
+    text-align: center;
+}
+
+.offer-box .offer-highlight {
+    color: var(--success-green, #27ae60); /* Cor para a mensagem de destaque da oferta */
+    font-weight: 600;
+    font-size: 1.2em; /* Mensagem de oferta maior */
+    margin-top: 15px; /* Mais espaço acima da mensagem */
+    margin-bottom: 0;
+    text-transform: uppercase;
+    animation: pulse 1.5s infinite; /* Animação para chamar atenção */
+    text-align: center; /* CENTRALIZA A MENSAGEM */
+}
+
+/* Animação de pulso para o destaque da oferta */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.03); opacity: 0.9; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Nova Apresentação dos Ebooks: Grid de Destaques --- */
+.ebook-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 ou 3 colunas, adaptável */
+    gap: 30px; /* Espaço entre os cartões */
+    margin-top: 40px; /* Espaço acima do grid */
+    margin-bottom: 50px; /* Espaço abaixo do grid */
+    text-align: left; /* Garante que o texto dentro dos itens fique alinhado à esquerda */
+}
+
+.ebook-highlight-item {
+    background-color: var(--white); /* Fundo branco para cada item */
+    border: 1px solid var(--border-color); /* Borda sutil */
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra mais leve */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha conteúdo à esquerda dentro do item */
+}
+
+.ebook-highlight-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.ebook-highlight-item.full-width {
+    grid-column: 1 / -1; /* Faz este item ocupar a largura total do grid */
+    padding: 30px;
+    background-color: var(--light-grey-alt, #f7f7f7); /* Fundo diferente para o item "extra" */
+    border: 1px solid var(--primary-blue); /* Borda de destaque */
+
+    display: flex; /* Garante que o item seja um flex container */
+    flex-direction: column; /* Empilha os elementos verticalmente */
+    align-items: center; /* CENTRALIZA OS ITENS HORIZONTALMENTE */
+}
+
+.ebook-highlight-item.full-width h4,
+.ebook-highlight-item.full-width p {
+    text-align: center; /* Garante centralização */
+}
+
+
+.highlight-icon {
+    font-size: 2.8em; /* Tamanho do ícone */
+    margin-bottom: 15px;
+    line-height: 1; /* Alinhamento */
+    color: var(--primary-blue); /* Cor do ícone */
+}
+
+.ebook-highlight-item h4 {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.ebook-highlight-item h4 strong {
+    color: var(--primary-blue); /* Cor para o título do ebook */
+}
+
+.ebook-highlight-item p {
+    font-size: 0.95em;
+    line-height: 1.7;
+    color: var(--text-color);
+    margin-bottom: 0; /* Remove margem inferior padrão do parágrafo */
+    text-align: left; /* Garante alinhamento à esquerda para o texto do item */
+}
+
+/* Reajuste de botões e outros elementos que permanecem */
+.ebook-cta-content .button-wrapper {
+    margin-top: 40px; /* MAIS ESPAÇO ACIMA DO BOTÃO */
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.ebook-cta-content .btn-primary {
+    padding: 18px 40px;
+    font-size: 1.3em;
+    border-radius: 10px;
+}
+
+/* --- Responsividade para a nova estrutura de Grid --- */
+@media (max-width: 992px) {
+    .ebook-cta-content {
+        padding: 30px 25px;
+        font-size: 1em;
+        line-height: 1.7;
+    }
+    .ebook-cta-content p {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+    .ebook-highlight-grid {
+        grid-template-columns: 1fr; /* Em mobile, os itens ficam em uma única coluna */
+        gap: 20px;
+        margin-top: 30px;
+        margin-bottom: 40px;
+    }
+    .ebook-highlight-item {
+        padding: 20px;
+    }
+    .ebook-highlight-item.full-width {
+        padding: 25px;
+    }
+    .highlight-icon {
+        font-size: 2.2em;
+        margin-bottom: 10px;
+    }
+    .ebook-highlight-item h4 {
+        font-size: 1.3em;
+        margin-bottom: 8px;
+    }
+    .ebook-highlight-item p {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 768px) {
+    .ebook-cta-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .ebook-cta-content {
+        padding: 20px 15px;
+    }
+    .ebook-cta-content .btn-primary {
+        width: 100%;
+    }
+}
+
+
+/* ------------------------------------- */
+/* 6. Processo (RENOVADA)                 */
+/* ------------------------------------- */
+#processo {
+    background-color: var(--white); /* Fundo branco ou claro */
+    padding: var(--section-padding) 0;
+    text-align: center; /* Centraliza o conteúdo principal */
+}
+
+#processo .section-title {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    margin-bottom: 20px; /* Mais próximo da descrição */
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+#processo .section-description {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    color: var(--text-color);
+    max-width: 700px; /* Limita a largura para melhor leitura */
+    margin: 0 auto 60px auto; /* Centraliza e adiciona margem inferior */
+    line-height: 1.7;
+}
+
+.process-steps {
+    display: grid;
+    /* Adaptação para telas maiores: 3 colunas em linha, depois quebra */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 40px; /* Aumenta o espaçamento entre os cards */
+    margin-top: 50px;
+    justify-content: center; /* Centraliza os cards no grid */
+    align-items: stretch; /* Garante que os cards tenham a mesma altura */
+}
+
+.step-item {
+    background-color: var(--light-grey); /* Fundo sutil para os cards dos passos */
+    padding: 35px 30px; /* Aumentei o padding para mais respiro */
+    border-radius: 15px; /* Mais arredondado */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Sombra mais destacada */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease; /* Transição mais suave */
+    border: 1px solid var(--border-color); /* Borda sutil */
+}
+
+.step-item:hover {
+    transform: translateY(-10px); /* Eleva mais no hover */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Sombra mais pronunciada no hover */
+    background-color: var(--white); /* Muda para branco no hover para destacar */
+}
+
+.step-number {
+    width: 70px; /* Maior */
+    height: 70px; /* Maior */
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2em; /* Número maior */
+    font-weight: 700;
+    margin-bottom: 25px; /* Mais espaço abaixo do número */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* Sombra mais profunda */
+    border: 3px solid var(--accent-color); /* Borda contrastante no número */
+}
+
+.step-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.6em; /* Título maior e mais impactante */
+    color: var(--dark-grey);
+    margin-bottom: 15px; /* Mais espaço abaixo do título */
+    line-height: 1.3;
+}
+
+.step-item p {
+    font-size: 1em; /* Tamanho do texto ajustado */
+    color: var(--text-color);
+    line-height: 1.7; /* Bom espaçamento entre linhas */
+    text-align: center; /* Texto centralizado dentro do card */
+    margin-bottom: 0; /* Remove margem inferior padrão */
+}
+
+.step-item p strong {
+    color: var(--primary-blue); /* Destaque azul para palavras-chave */
+    font-weight: 600;
+}
+
+.note {
+    font-size: 1em;
+    color: var(--text-color);
+    margin-top: 60px; /* Mais espaço acima da nota */
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--secondary-light-blue, #e0f2f7); /* Fundo sutil para a nota */
+    padding: 20px 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-blue); /* Borda lateral para destaque */
+    line-height: 1.6;
+}
+
+.note strong {
+    color: var(--dark-grey);
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 992px) {
+    #processo .section-title {
+        font-size: 2.5em;
+    }
+    #processo .section-description {
+        font-size: 1em;
+        margin-bottom: 40px;
+    }
+    .process-steps {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+        gap: 30px;
+    }
+    .step-item {
+        padding: 30px 25px;
+    }
+    .step-number {
+        width: 60px;
+        height: 60px;
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    .step-item h3 {
+        font-size: 1.4em;
+        margin-bottom: 10px;
+    }
+    .step-item p {
+        font-size: 0.95em;
+    }
+    .note {
+        margin-top: 40px;
+        font-size: 0.9em;
+        padding: 15px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    #processo .section-title {
+        font-size: 2em;
+    }
+}
+
+/* ------------------------------------- */
+/* 7. Exemplos (Seção de Portfólio e Projetos) - RENOVADA */
+/* ------------------------------------- */
+#exemplos {
+    text-align: center;
+    background-color: var(--light-grey); /* Garante o fundo claro */
+}
+
+#exemplos .section-title {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    margin-bottom: 20px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+#exemplos .section-description {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    color: var(--text-color);
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    line-height: 1.7;
+}
+
+/* Estilos para a área de destaque do portfólio principal (vídeo) */
+.main-portfolio-showcase {
+    margin-bottom: 80px; /* Espaço antes do separador */
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.main-portfolio-showcase h3 {
+    font-family: var(--font-heading);
+    font-size: 2.2em;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.main-portfolio-showcase p {
+    font-size: 1em;
+    color: var(--text-color);
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+/* --- Seção de Portfólio em Vídeo --- */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px; 
+    margin: 30px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background-color: #000;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease-in-out; 
+}
+
+.video-container video:hover {
+    transform: scale(1.01);
+}
+
+/* Responsividade para Telas Menores do Vídeo */
+@media (max-width: 768px) {
+    .video-container {
+        max-width: 95%; 
+        margin: 20px auto;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+}
+
+@media (max-width: 480px) {
+    .video-container {
+        max-width: 100%; 
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* --- Estilo para o Botão "Explore Meu Portfólio Original" --- */
+.btn-portfolio-original {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1em;
+    margin-top: 25px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-portfolio-original:hover {
+    background-color: #218838;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .btn-portfolio-original {
+        display: block; /* Ocupa toda a largura para centralizar */
+        width: fit-content; /* Se ajusta ao conteúdo */
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* --- Separador de Projetos --- */
+.project-separator {
+    margin: 80px 0; /* Espaço acima e abaixo do separador */
+}
+
+.project-separator hr {
+    border: none;
+    border-top: 1px solid var(--border-color); /* Linha sutil */
+    max-width: 500px;
+    margin: 0 auto 30px auto; /* Centraliza a linha e dá espaço para o título */
+}
+
+.project-separator h3 {
+    font-family: var(--font-heading);
+    font-size: 2.2em;
+    color: var(--dark-grey);
+    margin-top: 20px;
+}
+
+/* --- Grid de Projetos Recentes --- */
+.recent-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* 2 ou 3 colunas em desktop, 1 em mobile */
+    gap: 40px; /* Espaço entre os cards de projeto */
+    margin-top: 50px;
+    justify-content: center; /* Centraliza os cards no grid */
+    align-items: stretch; /* Garante que os cards tenham a mesma altura */
+}
+
+.project-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Garante que a imagem arredondada */
+    display: flex;
+    flex-direction: column;
+    text-align: left; /* Conteúdo interno alinhado à esquerda */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.project-card:hover {
+    transform: translateY(-8px); /* Eleva o card no hover */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Sombra mais intensa */
+}
+
+.project-thumbnail {
+    width: 100%;
+    height: 200px; /* Altura fixa para as miniaturas */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Permite que o info preencha o espaço restante */
+}
+
+.project-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.project-info .project-description {
+    font-size: 0.95em;
+    color: var(--text-color);
+    line-height: 1.6;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Permite que a descrição se expanda */
+}
+
+.project-tags {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.project-tags span {
+    display: inline-block;
+    background-color: var(--light-grey);
+    color: var(--dark-grey);
+    font-size: 0.75em;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+.btn-view-project {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-top: auto; /* Empurra o botão para o final do card */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    align-self: center; /* Alinha o botão à esquerda dentro do card */
+}
+
+.btn-view-project:hover {
+    background-color: #218838;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Responsividade para o Grid de Projetos */
+@media (max-width: 992px) {
+    .recent-projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Ajusta para 2 colunas se houver espaço */
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    #exemplos .section-title {
+        font-size: 2.5em;
+    }
+    #exemplos .section-description {
+        font-size: 1em;
+        margin-bottom: 40px;
+    }
+    .main-portfolio-showcase h3 {
+        font-size: 1.8em;
+    }
+    .main-portfolio-showcase p {
+        font-size: 0.95em;
+    }
+    .recent-projects-grid {
+        grid-template-columns: 1fr; /* Uma coluna em mobile */
+        gap: 30px;
+    }
+    .project-card {
+        text-align: center; /* Centraliza o texto nos cards em mobile */
+    }
+    .project-info {
+        align-items: center; /* Centraliza itens no info em mobile */
+    }
+    .btn-view-project {
+        align-self: center; /* Centraliza o botão em mobile */
+    }
+}
+
+@media (max-width: 576px) {
+    #exemplos .section-title {
+        font-size: 2em;
+    }
+    .main-portfolio-showcase h3 {
+        font-size: 1.5em;
+    }
+}
+
+/* ------------------------------------- */
+/* 14. Seção de Feedbacks de Clientes   */
+/* ------------------------------------- */
+#feedbacks {
+    background-color: #555555;
+    color: var(--white);
+    text-align: center;
+}
+
+#feedbacks .section-title {
+    color: var(--white);
+    text-align: center;
+    font-size: 3.2em;
+    margin-bottom: 25px;
+}
+
+#feedbacks .section-description {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.feedback-card {
+    background-color: var(--white);
+    color: var(--text-color);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.feedback-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-card.highlight {
+    background-color: var(--primary-blue);
+    color: var(--white); /* Mantém o texto principal branco */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: none; 
+}
+
+.feedback-card.highlight:hover {
+    /* Usei um valor menor para o 'translateY' para que o movimento seja mais sutil
+       e não entre em conflito com o efeito de escala de outros elementos */
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Ajuste de cor para STRONG no card de destaque */
+.feedback-card.highlight .feedback-text strong {
+    /* Usei uma cor mais clara, como o branco puro, para garantir a leitura */
+    color: var(--white);
+}
+
+.feedback-card .client-logo {
+    margin-bottom: 20px;
+}
+
+.feedback-card .client-logo img {
+    max-width: 120px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.feedback-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.6em;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.feedback-card.highlight h4 { /* Garante que o H4 no card destacado continue branco */
+    color: var(--white);
+}
+
+.feedback-card .feedback-text {
+    font-size: 1.05em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.feedback-card .client-name {
+    font-weight: 600;
+    color: var(--dark-grey);
+    margin-top: auto;
+    font-size: 0.95em;
+}
+
+.feedback-card.highlight .client-name { /* Garante que o nome do cliente no card destacado continue claro */
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* Responsividade para Feedbacks */
+@media (max-width: 992px) {
+    .feedback-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+    .feedback-card {
+        padding: 30px;
+    }
+    .feedback-card h4 {
+        font-size: 1.4em;
+    }
+    .feedback-card .feedback-text {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 768px) {
+    .feedback-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .feedback-card {
+        padding: 25px;
+    }
+    #feedbacks .section-title {
+        font-size: 2.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    #feedbacks .section-title {
+        font-size: 2em;
+    }
+    .feedback-card .client-logo img {
+        max-width: 100px;
+    }
+    .feedback-card h4 {
+        font-size: 1.3em;
+    }
+    .feedback-card .feedback-text {
+        font-size: 0.95em;
+    }
+}
+
+/* ------------------------------------- */
+/* 8. FAQ - RENOVADA                      */
+/* ------------------------------------- */
+#faq {
+    background-color: var(--white); /* Fundo cinza claro para a seção FAQ */
+    padding: var(--section-padding) 0;
+    text-align: center; /* Centraliza o título e descrição */
+}
+
+#faq .section-title {
+    font-family: var(--font-heading);
+    color: var(--dark-grey);
+    margin-bottom: 20px;
+    font-size: 2.8em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+#faq .section-description {
+    font-family: var(--font-body);
+    font-size: 1.15em;
+    color: var(--text-color);
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    line-height: 1.7;
+}
+
+.faq-items {
+    max-width: 800px;
+    margin: 50px auto 0;
+    /* Adiciona uma sombra sutil ao redor da caixa de FAQ */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    border-radius: 12px;
+    overflow: hidden; /* Garante que os cantos arredondados sejam respeitados */
+}
+
+.faq-item {
+    background-color: var(--white);
+    /* Remove a borda individual e usa uma borda inferior para separar */
+    border-bottom: 1px solid var(--border-color); 
+    /* Remove o border-radius para ser controlado pelo faq-items */
+    border-radius: 0; 
+    margin-bottom: 0; /* Remove margem entre itens */
+    overflow: hidden;
+    transition: background-color 0.3s ease; /* Transição para hover */
+}
+
+.faq-item:last-child {
+    border-bottom: none; /* Remove a borda do último item */
+}
+
+.faq-item h3 {
+    font-size: 1.25em; /* Ligeiramente maior */
+    padding: 20px 25px; /* Mais padding */
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--primary-blue); /* Cor principal para o título da pergunta */
+    font-weight: 600;
+    transition: background-color 0.3s ease; /* Transição para o hover do h3 */
+}
+
+.faq-item h3:hover {
+    background-color: var(--light-grey); /* Fundo sutil ao passar o mouse */
+}
+
+/* Estilo para o ícone (Font Awesome) */
+.faq-item h3 i {
+    font-size: 1.1em; /* Tamanho do ícone */
+    color: var(--accent-color); /* Cor de destaque para o ícone */
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active h3 i {
+    transform: rotate(45deg); /* Gira o '+' para formar um 'x' ou '45deg' para um efeito sutil */
+    color: var(--dark-grey); /* Muda a cor quando ativo */
+}
+
+/* CONTEÚDO DA RESPOSTA */
+.faq-content { /* Nova classe para envolver o conteúdo da resposta */
+    max-height: 0; /* Escondido por padrão */
+    opacity: 0;
+    padding: 0 25px; /* Padding ajustado */
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, opacity 0.5s ease-out, padding 0.5s ease-out;
+}
+
+.faq-item.active .faq-content {
+    max-height: 500px; /* Um valor alto o suficiente para caber o texto. Ajuste se precisar */
+    opacity: 1;
+    padding: 0 25px 25px; /* Padding final quando visível */
+}
+
+.faq-content p {
+    font-size: 1em; /* Ajuste o tamanho da fonte para melhor leitura */
+    color: var(--text-color);
+    line-height: 1.7;
+    margin-bottom: 15px; /* Espaço entre parágrafos na resposta */
+    text-align: left; /* Garante alinhamento à esquerda para o texto da resposta */
+}
+
+.faq-content p:last-child {
+    margin-bottom: 0; /* Remove margem do último parágrafo */
+}
+
+.faq-content p strong {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    #faq .section-title {
+        font-size: 2.2em;
+        margin-bottom: 15px;
+    }
+    #faq .section-description {
+        font-size: 1em;
+        margin-bottom: 40px;
+    }
+    .faq-items {
+        margin-top: 30px;
+        box-shadow: none; /* Remover sombra em mobile para um visual mais limpo */
+        border-radius: 0; /* Remover bordas arredondadas em mobile */
+    }
+    .faq-item h3 {
+        font-size: 1.1em;
+        padding: 18px 20px;
+    }
+    .faq-item h3 i {
+        font-size: 1em;
+    }
+    .faq-content {
+        padding: 0 20px;
+    }
+    .faq-item.active .faq-content {
+        padding: 0 20px 20px;
+    }
+    .faq-content p {
+        font-size: 0.9em;
+    }
+}
+
+
+/* ------------------------------------- */
+/* 11. Formulário de Contato - RENOVADO        */
+/* ------------------------------------- */
+#contato {
+    /* bg-primary-dark já deve estar definido nas suas variáveis CSS */
+    background-color: var(--primary-dark); /* Fundo escuro para a seção de contato */
+    color: var(--white); /* Texto claro no fundo escuro */
+}
+
+#contato .section-title {
+    color: var(--white); /* Título branco no fundo escuro */
+    text-align: center;
+    font-size: 3.2em; /* Um pouco maior para destaque */
+    margin-bottom: 25px;
+}
+
+#contato .section-description {
+    color: rgba(255, 255, 255, 0.85); /* Descrição em um tom de branco mais suave */
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+}
+
+/* NOVO: Estilos para Contato Direto com os Fundadores */
+.contact-founders {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Espaço entre os cards */
+    margin-bottom: 60px; /* Espaço antes do divisor */
+    flex-wrap: wrap; /* Permite que os cards quebrem linha em telas menores */
+}
+
+.founder-card {
+    background-color: var(--white);
+    color: var(--dark-grey);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 350px;
+    width: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.founder-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.founder-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.founder-card p {
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-bottom: 25px;
+}
+
+.founder-social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.founder-social a {
+    display: inline-flex; /* Para alinhar ícone e texto */
+    align-items: center;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    gap: 8px; /* Espaço entre ícone e texto */
+}
+
+.founder-social a:hover {
+    background-color: var(--accent-color); /* Muda para o seu verde no hover */
+    transform: translateY(-2px);
+}
+
+.founder-social .social-icon {
+    font-size: 1.2em; /* Tamanho do ícone */
+}
+
+/* NOVO: Divisor visual - Linha Horizontal */
+hr.contact-divider {
+    border: none; /* Remove a borda padrão do hr */
+    border-top: 1px solid rgba(255, 255, 255, 0.3); /* Sua linha horizontal */
+    margin: 60px auto 20px auto; /* Mais espaço acima, menos abaixo para o texto */
+    max-width: 600px; /* Mesma largura que o antigo divider */
+    width: 90%; /* Responsividade */
+    background-color: transparent; /* Garante que não tenha cor de fundo */
+}
+
+/* NOVO: Divisor visual - Texto Abaixo da Linha */
+.divider-text {
+    font-size: 1.2em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 50px; /* Espaço após o texto e antes do formulário */
+    text-align: center;
+}
+
+
+
+/* Formulário de Contato - Adaptações */
+.contact-form {
+    max-width: 700px; /* Ligeiramente mais largo */
+    margin: 50px auto 0;
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 12px; /* Cantos mais suaves */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); /* Sombra mais destacada */
+}
+
+.contact-form .form-group {
+    margin-bottom: 25px; /* Mais espaço entre os campos */
+}
+
+.contact-form label {
+    margin-bottom: 10px; /* Mais espaço abaixo do label */
+    font-weight: 700; /* Mais negrito */
+    color: var(--dark-grey);
+    font-size: 1.05em; /* Ligeiramente maior */
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form select,
+.contact-form textarea {
+    padding: 14px; /* Mais padding */
+    border: 1px solid var(--border-color-light); /* Borda mais clara */
+    border-radius: 8px; /* Cantos mais suaves nos campos */
+    font-size: 1.05em;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06); /* Sombra interna sutil */
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent-color); /* Foca no verde */
+    box-shadow: 0 0 0 4px rgba(60, 180, 100, 0.2); /* Sombra de foco verde com transparência */
+}
+
+.contact-form .checkbox-group {
+    margin-top: 30px;
+}
+
+.contact-form .checkbox-group label {
+    color: var(--text-color);
+    font-weight: normal; /* Normal para o texto da checkbox */
+    font-size: 0.95em;
+}
+
+.contact-form .checkbox-group label a {
+    color: var(--primary-blue);
+    font-weight: 700; /* Mais negrito para o link */
+    text-decoration: underline; /* Sublinhado para indicar link */
+}
+
+.contact-form .btn-submit {
+    padding: 16px; /* Mais padding no botão */
+    font-size: 1.2em; /* Botão maior */
+    font-weight: 700;
+    background-color: var(--accent-color);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); /* Sombra sutil no botão */
+}
+
+.contact-form .btn-submit:hover {
+    background-color: #218838; /* Um tom um pouco mais escuro de verde */
+    transform: translateY(-3px); /* Descola um pouco mais no hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ------------------------------------- */
+/* 12. Footer - REFORMADO (Layout de Autoria) */
+/* ------------------------------------- */
+footer {
+    background-color: var(--dark-grey);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 60px 20px;
+    font-size: 0.95em;
+    border-top: 1px solid white;
+    position: relative;
+    z-index: 1;
+}
+
+footer .container.footer-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+    text-align: left;
+}
+
+/* Coluna da Logo (centralizada) */
+.footer-col.footer-logo-col {
+    flex: 1.2;
+    min-width: 280px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-logo-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+.footer-logo-link:hover {
+    transform: scale(1.05);
+}
+
+.footer-logo {
+    max-width: 150px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+.brand-slogan {
+    font-family: var(--font-heading);
+    font-size: 1.4em;
+    color: var(--white);
+    margin-bottom: 15px;
+    line-height: 1.3;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.copyright-text {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 10px;
+}
+
+/* Nova Coluna: Autoria do Site */
+.footer-col.footer-authors-col {
+    flex: 2; /* Deixa esta coluna ocupar mais espaço */
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-col h4 {
+    font-family: var(--font-heading);
+    font-size: 1.4em;
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.authors-info {
+    font-family: var(--font-body);
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+.authors-info p {
+    margin: 0 0 10px 0;
+}
+
+.authors-info strong {
+    color: var(--white);
+    font-weight: 700;
+}
+
+
+
+/* Responsividade para o Footer */
+@media (max-width: 768px) {
+    footer {
+        padding: 25px 15px;
+        font-size: 0.85em;
+    }
+    footer .container {
+        gap: 10px;
+    }
+    .footer-brand .brand-slogan {
+        font-size: 1em;
+    }
+}
+
+
+/* RESPONSIVIDADE PARA CONTATO */
+@media (max-width: 992px) {
+    #contato .section-title {
+        font-size: 2.5em;
+    }
+    #contato .section-description {
+        font-size: 1em;
+        margin-bottom: 40px;
+    }
+    .contact-founders {
+        flex-direction: column; /* Empilha os cards dos fundadores */
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+    .founder-card {
+        max-width: 90%; /* Ajusta largura em telas menores */
+        margin: 0 auto; /* Centraliza */
+        padding: 25px;
+    }
+    .founder-card h3 {
+        font-size: 1.6em;
+    }
+    hr.contact-divider { /* Ajuste do novo divisor */
+        margin: 40px auto 15px auto;
+    }
+    .divider-text { /* Ajuste do novo divisor */
+        font-size: 1.1em;
+        margin-bottom: 40px;
+    }
+    .contact-form {
+        padding: 30px;
+        max-width: 90%; /* Largura maior em mobile */
+        margin-top: 30px;
+    }
+    .contact-form label {
+        font-size: 1em;
+    }
+    /* -> AQUI É O PONTO CHAVE <- */
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form input[type="tel"],
+    .contact-form select, /* <--- Adicionei o 'select' aqui */
+    .contact-form textarea {
+        padding: 12px; /* Reduz o padding */
+        font-size: 0.95em; /* Reduz o tamanho da fonte */
+        width: 100%; /* Mantém 100% por padrão para inputs */
+        box-sizing: border-box;
+    }
+        /* Regra ESPECÍFICA para o SELECT */
+    .contact-form select {
+        width: 90%; /* Reduz a largura para 90% */
+        margin-left: auto; /* Centraliza o select */
+        margin-right: auto; /* Centraliza o select */
+        display: block; /* Necessário para margin: auto funcionar em elementos de bloco */
+    }
+    .contact-form .btn-submit {
+        padding: 14px;
+        font-size: 1.1em;
+    }
+    footer .container.footer-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .footer-col {
+        min-width: 100%;
+        padding: 0 15px;
+    }
+
+    .footer-col.footer-logo-col {
+        order: 1;
+    }
+
+    .footer-col.footer-authors-col {
+        order: 2;
+        text-align: center;
+    }
+
+    .footer-col h4 {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    #contato .section-title {
+        font-size: 2em;
+    }
+    .contact-founders {
+        gap: 20px;
+    }
+    .founder-card {
+        padding: 20px;
+    }
+    .founder-card h3 {
+        font-size: 1.4em;
+    }
+    .founder-social {
+        flex-direction: column; /* Links sociais empilhados */
+        gap: 10px;
+    }
+    .founder-social a {
+        width: 80%; /* Ocupa mais largura */
+        margin: 0 auto; /* Centraliza */
+        justify-content: center; /* Centraliza texto e ícone no link */
+    }
+    .divider {
+        font-size: 1em;
+        margin: 30px auto;
+    }
+    .divider::before,
+    .divider::after {
+        width: 25%; /* Linhas menores em telas muito pequenas */
+    }
+    .contact-form {
+        padding: 25px;
+        max-width: 95%;
+    }
+    /* -> AQUI TAMBÉM <- */
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form input[type="tel"],
+    .contact-form select, /* <--- E aqui */
+    .contact-form textarea {
+        padding: 10px; /* Reduz ainda mais o padding */
+        font-size: 0.9em; /* Reduz ainda mais o tamanho da fonte */
+        width: 100%;
+        box-sizing: border-box;
+    }
+        /* Regra ESPECÍFICA para o SELECT em telas muito pequenas */
+    .contact-form select {
+        width: 90%; /* Mantém ou ajusta a largura para 90% */
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+    .contact-form .btn-submit {
+        font-size: 1em;
+    }
+    footer {
+        padding: 40px 15px;
+        font-size: 0.85em;
+    }
+    .footer-logo {
+        max-width: 120px;
+    }
+    .brand-slogan {
+        font-size: 1.1em;
+    }
+    .footer-col h4 {
+        font-size: 1.1em;
+    }
+    .authors-info {
+        font-size: 0.95em;
+    }
+}
+
+/* ------------------------------------- */
+/* 13. Media Queries (Responsividade)    */
+/* ------------------------------------- */
+
+/* Estilos para telas menores que 993px (Mobile e Tablet) */
+@media (max-width: 992px) { 
+    h1 { font-size: 2.8em; } /* Reduz o tamanho do H1 para tablets */
+    h2 { font-size: 2em; }
+    h3 { font-size: 1.5em; }
+
+    .hero-section {
+        min-height: 60vh; /* Ajuste a altura mínima se necessário */
+    }
+
+    .hero-image {
+        /* Estilos para aparecer em mobile/tablet (já definidos no estilo base) */
+        display: block; /* Garante que a imagem aparece */
+        position: static; /* Garante fluxo normal */
+        margin-top: 40px; /* Espaçamento */
+        width: 80%; /* Tamanho responsivo */
+        max-width: 300px; /* Limite de tamanho */
+        opacity: 1; /* Totalmente visível */
+        order: 2; /* Fica abaixo do texto */
+    }
+
+    .pacotes-grid, .features-grid, .process-steps {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Ajusta para 1 ou 2 colunas */
+        justify-content: center; /* Centraliza a grade */
+    }
+
+    /* Estilos do menu hambúrguer para mobile */
+    .navbar .nav-links {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--white);
+        position: absolute;
+        top: 75px; 
+        left: 0;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .navbar .nav-links.active { 
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .hamburger-menu {
+        display: flex; 
+    }
+}
+
+/* Estilos para telas maiores que 992px (Desktop) */
+@media (min-width: 993px) { 
+    .hero-image {
+        display: none;
+    }
+
+    .hero-section h1 {
+        font-size: 3.5em; /* Garante o tamanho maior para desktop */
+    }
+    .hero-section .subtitle {
+        font-size: 1.5em; /* Garante o tamanho padrão para desktop */
+    }
+    
+    .pacotes-grid, .features-grid, .process-steps {
+        grid-template-columns: repeat(3, 1fr); /* Tenta 3 colunas em desktop */
+        justify-content: center; /* Centraliza a grade */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Ajustes específicos para mobile */
+    .hero-section h1 {
+        font-size: 2.2em;
+    }
+
+    .hero-section .subtitle {
+        font-size: 1.2em;
+    }
+
+    .hero-section .btn {
+        width: 90%;
+        margin: 10px auto;
+        display: block; 
+    }
+    
+    .faq-item h3 {
+        font-size: 1.1em;
+        padding: 15px;
+    }
+
+    .faq-item p {
+        padding: 0 15px 15px;
+    }
+
+    .contact-form {
+        padding: 25px;
+    }
+    
+    footer .container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.6em; }
+    .section-padding { padding: 60px 0; }
+    .navbar { padding: 10px 15px; }
+    .navbar .logo a { font-size: 1.5em; }
+}
+
+/* ------------------------------------- */
+/* 14. Modal (Termos de Consentimento)   */
+/* ------------------------------------- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    /* overflow: auto;  Com flexbox, o overflow no modal-content é mais adequado */
+    background-color: rgba(0,0,0,0.6); /* Fundo escuro semi-transparente */
+    
+    /* Estas propriedades são para centralizar o modal-content QUANDO O MODAL ESTIVER ATIVO (display: flex) */
+    align-items: center; 
+    justify-content: center; 
+}
+
+.modal-content {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    max-width: 700px;
+    width: 90%; /* Responsivo */
+    position: relative;
+    animation-name: animatetop; /* Animação ao abrir */
+    animation-duration: 0.4s;
+    max-height: 90vh; /* Limita a altura para telas menores */
+    overflow-y: auto; /* Permite rolagem interna se o conteúdo for grande */
+}
+
+.close-button {
+    color: var(--dark-grey);
+    font-size: 2.5em;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--primary-blue);
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary-blue);
+    font-size: 1.8em;
+}
+
+.modal-content h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: var(--dark-grey);
+    font-size: 1.3em;
+}
+
+.modal-content p {
+    font-size: 0.95em;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    text-align: left; 
+}
+
+/* Animação de entrada do modal */
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+
+/* --- Contêiner Geral do FAB de Links 
+----
+====
+--- */
+.social-links-fab-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    
+    z-index: 1001;
+    display: flex;
+    flex-direction: column-reverse; 
+    align-items: flex-end;
+}
+
+/* --- Botão Principal (FAB) --- */
+.main-fab {
+    width: 60px;
+    height: 60px;
+    background-color: var(--secondary-blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.main-fab img {
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
+}
+
+.main-fab:hover {
+    transform: scale(1.05);
+    background-color: var(--primary-blue);
+}
+
+/* --- Menu de Links Sociais --- */
+.social-links-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px; 
+    
+    opacity: 0;
+    visibility: hidden;
+    
+    transform: translateY(20px); /* Começa 20px abaixo da posição final, para subir */
+    transition: opacity 0.3s ease-out, visibility 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* --- Links Individuais (mantidos como estão) --- */
+.social-link {
+    width: 50px;
+    height: 50px;
+    background-color: #333;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.social-link img {
+    width: 28px;
+    height: 28px;
+    filter: invert(1);
+}
+
+.social-link:hover {
+    transform: scale(1.1);
+}
+
+.social-link.whatsapp { background-color: #25D366; }
+.social-link.linkedin { background-color: #0A66C2; }
+.social-link.github { background-color: #333; }
+.social-link.share {
+  background-color: #4b95df; /* azul petróleo (Bootstrap info) */
+  color: white;
+}
+.social-link.insta {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: white; /* opcional, para o texto ficar visível */
+}
+.social-link.tiktok {
+    background-color: black;
+}
+
+.social-links-fab-container.active .social-links-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
+
+/* --- Media Queries para Telas Menores (Ajustes opcionais de posição) --- */
+@media (max-width: 768px) {
+    .social-links-fab-container {
+        bottom: 15px;
+        right: 15px;
+    }
+    .main-fab {
+        width: 55px;
+        height: 55px;
+    }
+    .main-fab img {
+        width: 28px;
+        height: 28px;
+    }
+    .social-link {
+        width: 45px;
+        height: 45px;
+    }
+    .social-link img {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+/* --- Animação de Círculos no FAB --- */
+.animated-fab {
+    position: relative; /* Essencial para posicionar os pseudo-elementos */
+    overflow: hidden; /* Garante que os círculos não fiquem visíveis fora do botão */
+}
+
+/* Cria os dois círculos */
+.animated-fab::before,
+.animated-fab::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    /* Altera o background-color para o azul com 0.4 de opacidade */
+    background-color: rgba(0, 102, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Círculo 1 (interno) */
+.animated-fab::before {
+    /* Altera o background-color para o azul com 0.2 de opacidade */
+    background-color: rgba(0, 102, 255, 0.2);
+    animation: fab-pulse 2s infinite ease-out;
+}
+
+/* Círculo 2 (externo) */
+.animated-fab::after {
+    /* Altera o background-color para o azul com 0.1 de opacidade */
+    background-color: rgba(0, 102, 255, 0.1);
+    animation: fab-pulse 2s infinite ease-out 0.5s; /* Adiciona um atraso de 0.5s */
+}
+
+/* Define a animação de pulso */
+@keyframes fab-pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+
+/* --- Botão de Voltar --- */
+.btn-back-to-home {
+    position: fixed; /* Fixa o botão na tela */
+    top: 20px;       /* Distância do topo */
+    left: 20px;      /* Distância da esquerda */
+    z-index: 1000;   /* Garante que o botão fique acima de outros elementos */
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-back-to-home i {
+    margin-right: 8px; /* Espaço entre o ícone e o texto */
+}
+
+.btn-back-to-home:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* --- Estilização do Mascote e da Animação de Boas-vindas (VERSÃO ATUALIZADA) --- */
+#tango-mascot-container {
+    position: fixed;
+    bottom: -200px; /* Começa fora da tela, para fazer o efeito de entrada */
+    left: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column; /* Alinha o balão de fala e a imagem verticalmente */
+    align-items: center; /* Centraliza horizontalmente o mascote e o balão */
+    gap: 15px;
+    transition: all 0.5s ease-in-out; /* Transição suave para entrada e saída */
+    opacity: 0;
+}
+
+#tango-mascot-container img {
+    width: 150px;
+    height: auto;
+    will-change: transform;
+    /* --- Adicione esta linha para a transição suave de opacidade --- */
+    transition: opacity 0.5s ease-in-out;
+}
+
+.message-bubble {
+    background-color: var(--white);
+    color: var(--dark-grey);
+    padding: 10px 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    font-size: 1em;
+    font-weight: 700;
+    max-width: 260px;
+    font-family: var(--font-body);
+}
+
+/* Cria a ponta do balão de fala apontando para baixo, em direção ao mascote */
+.message-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%); /* Centraliza a ponta */
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--white);
+}
+
+/* Remove a animação de balanço */
+.waving {
+    animation: none;
+}
+
+/* Classes para controlar a animação via JavaScript */
+#tango-mascot-container.show {
+    bottom: 0px; /* Mascote fica "colado" no canto */
+    opacity: 1;
+}
+#tango-mascot-container.hide {
+    bottom: -200px;
+    opacity: 0;
+}
+
+/* Responsividade: ajuste para telas menores */
+@media (max-width: 768px) {
+    #tango-mascot-container {
+        left: 10px;
+    }
+    #tango-mascot-container img {
+        width: 100px;
+    }
+    .message-bubble {
+        max-width: 200px;
+        font-size: 0.9em;
+    }
+}
